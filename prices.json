@@ -156,6 +156,44 @@
           ]
         }
       ]
+    },
+    "daily": {
+      "label": "スキンケア・日用品",
+      "unit": "ml",
+      "defaultDaily": 5,
+      "minDaily": 1,
+      "maxDaily": 20,
+      "items": [
+        {
+          "id": "erbaviva-shampoo",
+          "name": "エルバビーバ ベビーシャンプー 235ml",
+          "count": 235,
+          "offers": [
+            { "shop": "Yahoo!ショッピング（Rocco Yahoo!店）", "mall": "yahoo", "price": 1680, "shipping": 499, "points": 61, "checkedAt": "2026-12-04", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 1680, "shipping": 499, "points": 15, "checkedAt": "2026-12-04", "url": "https://item.rakuten.co.jp/rocco-shop/ks2712/?variantId=ks2712" },
+            { "shop": "Amazon", "mall": "amazon", "price": 2574, "shipping": 0, "points": 0, "checkedAt": "2026-12-04", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
+            { "shop": "楽天市場（楽天24 ベビー館）", "mall": "rakuten", "price": 2860, "shipping": 770, "points": 26, "checkedAt": "2026-11-24", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC/" }
+          ]
+        },
+        {
+          "id": "erbaviva-wash",
+          "name": "エルバビーバ ベビーボディウォッシュ 235ml",
+          "count": 235,
+          "offers": [
+            { "shop": "Amazon", "mall": "amazon", "price": 2600, "shipping": 0, "points": 0, "checkedAt": "2026-11-27", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5" },
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 2200, "shipping": 499, "points": 20, "checkedAt": "2026-11-27", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5/" }
+          ]
+        },
+        {
+          "id": "erbaviva-oil",
+          "name": "エルバビーバ ベビーオイル 120ml",
+          "count": 120,
+          "offers": [
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 2190, "shipping": 499, "points": 19, "checkedAt": "2026-11-28", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB/" },
+            { "shop": "Amazon", "mall": "amazon", "price": 3000, "shipping": 0, "points": 0, "checkedAt": "2026-11-28", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB" }
+          ]
+        }
+      ]
     }
   }
 }

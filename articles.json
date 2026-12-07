@@ -1,0 +1,130 @@
+{
+  "updatedAt": "2026-12-07",
+  "categories": [
+    { "id": "all", "label": "すべて" },
+    { "id": "research", "label": "最新研究・発達" },
+    { "id": "sleep", "label": "睡眠・生活リズム" },
+    { "id": "health", "label": "健康・離乳食" },
+    { "id": "cost", "label": "家計・消耗品" },
+    { "id": "gear", "label": "育児グッズ" }
+  ],
+  "articles": [
+    {
+      "id": "research-screen-time",
+      "title": "1歳児のスクリーンタイムと発達の関係：東北大学7,097組のJAMA Pediatrics研究をかみ砕く",
+      "url": "articles/research-screen-time.html",
+      "category": "research",
+      "categoryLabel": "最新研究・発達",
+      "tags": ["最新研究", "スクリーンタイム", "言葉の発達", "WHOガイドライン"],
+      "date": "2026-12-07",
+      "readMinutes": 4,
+      "sourceBadge": "JAMA Pediatrics 2023",
+      "featured": true,
+      "summary": "東北大学ら7,097組の追跡データで、1歳時の視聴時間と2歳・4歳時の「コミュニケーション」「問題解決」の遅れに関連。一方、運動面には明確な差が出なかった点やWHO指針との折り合いの付け方を整理します。"
+    },
+    {
+      "id": "research-allergy-petit",
+      "title": "「卵は遅らせる」はもう古い？日本発・PETIT研究（Lancet）と小児アレルギー学会の提言",
+      "url": "articles/research-allergy-petit.html",
+      "category": "health",
+      "categoryLabel": "健康・離乳食",
+      "tags": ["最新研究", "離乳食", "食物アレルギー", "スキンケア"],
+      "date": "2026-12-07",
+      "readMinutes": 5,
+      "sourceBadge": "Lancet PETIT研究",
+      "featured": false,
+      "summary": "国立成育医療研究センターなどのPETIT研究が覆した「離乳食を遅らせるほど安全」という昔の常識。湿疹を治してから医師の指導で微量から始める「経皮感作」対策の考え方を解説します。"
+    },
+    {
+      "id": "research-sleep-circadian",
+      "title": "赤ちゃんはなぜ夜に寝ないのか？概日リズムの発達・寝かしつけルーティン・AAP安全指針",
+      "url": "articles/research-sleep-circadian.html",
+      "category": "sleep",
+      "categoryLabel": "睡眠・生活リズム",
+      "tags": ["最新研究", "睡眠・ねんね", "生活リズム", "安全指針"],
+      "date": "2026-12-07",
+      "readMinutes": 5,
+      "sourceBadge": "AAP指針・小児睡眠研究",
+      "featured": false,
+      "summary": "生後0〜3か月の多相睡眠から、3〜6か月でメラトニン分泌と概日リズムが育つメカニズム、20〜30分の就寝ルーティン効果、SIDSを防ぐAAPの安全な寝床ルールをまとめます。"
+    },
+    {
+      "id": "research-attachment-crying",
+      "title": "愛着理論と「抱き癖」の誤解：泣きへの応答・コルチゾール研究・親のメンタルヘルス",
+      "url": "articles/research-attachment-crying.html",
+      "category": "research",
+      "categoryLabel": "最新研究・発達",
+      "tags": ["最新研究", "愛着理論", "発達心理", "睡眠・ねんね"],
+      "date": "2026-12-07",
+      "readMinutes": 4,
+      "sourceBadge": "発達心理学",
+      "featured": false,
+      "summary": "ボウルビィとエインズワースの「感受性」から、近年の段階的消去法・コルチゾール研究（Wolkeら）まで。瞬間的な対応だけでなく「普段の全体的な応答」と親の睡眠確保がなぜ大切かを整理しました。"
+    },
+    {
+      "id": "omutsu-monthly",
+      "title": "おむつ代の月額計算と「在庫半分ルール」でサイズアウトを防ぐ",
+      "url": "articles/omutsu-monthly.html",
+      "category": "cost",
+      "categoryLabel": "家計・消耗品",
+      "tags": ["おむつ", "家計管理", "単価比較"],
+      "date": "2026-12-07",
+      "readMinutes": 3,
+      "sourceBadge": "実測データ",
+      "featured": false,
+      "summary": "「1日の平均枚数×30日」で必要数を逆算し、在庫が半分を切ったら次のセールで頼むことでサイズアウト損失を防ぐ手順と実測単価をまとめています。"
+    },
+    {
+      "id": "oshirifuki-cost",
+      "title": "おしりふき・手口ふきの1枚単価比較（水99.9・あんしんGenki!・SmartAngel）",
+      "url": "articles/oshirifuki-cost.html",
+      "category": "cost",
+      "categoryLabel": "家計・消耗品",
+      "tags": ["おしりふき", "単価比較", "ストック管理"],
+      "date": "2026-12-07",
+      "readMinutes": 3,
+      "sourceBadge": "実測データ",
+      "featured": false,
+      "summary": "1枚1円前後のコスパラインと、20個入り箱の保管スペースの折り合い。西松屋店頭品とネット通販の価格比較を記録しています。"
+    },
+    {
+      "id": "softpack-tissue",
+      "title": "ソフトパックティッシュ90パックを実際に使ってわかったコスパ比較",
+      "url": "articles/softpack-tissue.html",
+      "category": "cost",
+      "categoryLabel": "家計・消耗品",
+      "tags": ["日用品", "ティッシュ", "単価比較"],
+      "date": "2026-12-07",
+      "readMinutes": 2,
+      "sourceBadge": "実使用メモ",
+      "featured": false,
+      "summary": "箱なし90パック（27,000枚）の実際の減り方、空き箱をたたむ手間が消える快適さ、1枚0.159円〜0.172円の少量・大容量比較です。"
+    },
+    {
+      "id": "baby-soap-oil",
+      "title": "エルバビーバ（シャンプー・ウォッシュ・オイル）の実測価格差メモ",
+      "url": "articles/baby-soap-oil.html",
+      "category": "gear",
+      "categoryLabel": "育児グッズ",
+      "tags": ["スキンケア", "お風呂", "価格比較"],
+      "date": "2026-12-07",
+      "readMinutes": 3,
+      "sourceBadge": "実測データ",
+      "featured": false,
+      "summary": "同じ235mlでも楽天24（¥3,630）とセール時のRocco（¥2,179）で1,400円以上差が出た記録と、ワンオペ風呂での使い心地をまとめています。"
+    },
+    {
+      "id": "hipseat-review",
+      "title": "napnap たためるヒップシート「Tran」の実使用メモと買い時比較",
+      "url": "articles/hipseat-review.html",
+      "category": "gear",
+      "categoryLabel": "育児グッズ",
+      "tags": ["抱っこ・移動", "ヒップシート", "実使用メモ"],
+      "date": "2026-12-07",
+      "readMinutes": 3,
+      "sourceBadge": "実使用メモ",
+      "featured": false,
+      "summary": "腰と腕の負担軽減の実感、マジックテープ音などの注意点、そして全モール定価横並びだからこそポイント還元・クーポンで差をつける買い方を整理しました。"
+    }
+  ]
+}

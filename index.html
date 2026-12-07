@@ -4,419 +4,148 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
-  <title>ねんね不足パパの消耗品メモ | 実質単価・月額コスト比較</title>
-  <meta name="description" content="おむつ・おしりふき・ソフトパックティッシュの1枚単価と月額コストを自動計算。楽天・Amazon・Yahoo!の実測価格データから送料込み・ポイント還元後の実質単価を比較できます。" />
+  <title>ねんね不足パパの育児ノート | 研究の噛み砕き・消耗品コスト比較</title>
+  <meta name="description" content="赤ちゃんの睡眠科学・発達心理・離乳食ガイドラインなど最新の研究や難しい話をパパ目線で噛み砕き、家庭の消耗品の実測単価・底値データとあわせて整理しています。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1E21'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%23C7F267'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207-4" />
+  <link rel="stylesheet" href="styles.css?v=20261207-5" />
 </head>
 <body>
   <div class="window-frame">
-    <!-- Top minimal window bar -->
     <div class="window-strip">
       <div class="window-dots" aria-hidden="true">
         <span class="dot dot-r"></span>
         <span class="dot dot-y"></span>
         <span class="dot dot-g"></span>
       </div>
-      <div class="window-path">nennepapa.calc / 消耗品単価ワークスペース</div>
+      <div class="window-path">nennepapa.notes / 子育て研究×家計メモ</div>
       <div class="window-strip-meta">
-        <span>確認: <time id="updated-at">-</time></span>
+        <span>更新: <time id="blog-updated-at">-</time></span>
         <a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>
       </div>
     </div>
 
-    <!-- Main App Shell -->
-    <div class="app-shell">
-      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-
-      <!-- Left Workspace Sidebar -->
-      <aside id="workspace-sidebar" class="sidebar" aria-label="ワークスペースメニュー">
-        <div class="sidebar-top">
-          <div class="brand-row">
-            <div class="brand-identity">
-              <div class="brand-mark" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="2" width="16" height="20" rx="3"></rect>
-                  <line x1="8" y1="7" x2="16" y2="7"></line>
-                  <line x1="8" y1="12" x2="10" y2="12"></line>
-                  <line x1="14" y1="12" x2="16" y2="12"></line>
-                  <line x1="8" y1="16" x2="10" y2="16"></line>
-                  <line x1="14" y1="16" x2="16" y2="16"></line>
-                </svg>
-              </div>
-              <div>
-                <div class="brand-name">ねんね不足パパ</div>
-                <div class="brand-sub">消耗品単価メモ</div>
-              </div>
-            </div>
-            <button type="button" id="close-sidebar-btn" class="close-drawer-btn" aria-label="メニューを閉じる">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
+    <div class="app-shell blog-shell">
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="site-nav-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-name">ねんね不足パパの育児ノート</div>
+            <div class="brand-sub">最新研究のかみ砕き × 実測コスト</div>
           </div>
+        </a>
 
-          <div class="side-section">
-            <div class="side-heading">カテゴリ</div>
-            <button type="button" class="side-nav-btn active" data-sync-tab="diapers">
-              <span class="side-nav-label">
-                <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-                おむつ（パンツ）
-              </span>
-              <span class="side-badge" id="badge-diapers">-</span>
-            </button>
-            <button type="button" class="side-nav-btn" data-sync-tab="wipes">
-              <span class="side-nav-label">
-                <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
-                おしりふき・手口ふき
-              </span>
-              <span class="side-badge" id="badge-wipes">-</span>
-            </button>
-            <button type="button" class="side-nav-btn" data-sync-tab="tissues">
-              <span class="side-nav-label">
-                <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-                ソフトパックティッシュ
-              </span>
-              <span class="side-badge" id="badge-tissues">-</span>
-            </button>
-            <button type="button" class="side-nav-btn" data-sync-tab="custom">
-              <span class="side-nav-label">
-                <svg class="side-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
-                手入力で単価計算
-              </span>
-              <span class="side-badge side-badge-lime">CALC</span>
-            </button>
-          </div>
-
-          <div class="side-section">
-            <div class="side-heading">実測比較メモ（5記事）</div>
-            <div class="side-articles">
-              <a class="side-article-link" href="articles/oshirifuki-cost.html">
-                <svg class="side-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>おしりふき・手口ふき比較</span>
-              </a>
-              <a class="side-article-link" href="articles/omutsu-monthly.html">
-                <svg class="side-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>おむつ月額計算・在庫半分</span>
-              </a>
-              <a class="side-article-link" href="articles/softpack-tissue.html">
-                <svg class="side-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>ソフトパック90個レビュー</span>
-              </a>
-              <a class="side-article-link" href="articles/baby-soap-oil.html">
-                <svg class="side-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>エルバビーバ価格差メモ</span>
-              </a>
-              <a class="side-article-link" href="articles/hipseat-review.html">
-                <svg class="side-doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>napnap Tran 実使用メモ</span>
-              </a>
-            </div>
-          </div>
+        <div class="site-nav-links">
+          <a class="nav-pill-link active" href="index.html">記事一覧</a>
+          <a class="nav-pill-link nav-pill-cta" href="tools/index.html">単価・底値ツール</a>
+          <a class="nav-pill-link" href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>
         </div>
+      </nav>
 
-        <div class="side-status-card">
-          <div class="status-line">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span class="status-title">3モール実測データ</span>
-          </div>
-          <p class="status-sub">楽天・Amazon・Yahoo!の送料・還元ポイント考慮後の単価を収録</p>
-          <a class="status-link" href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note公式ページを見る →</a>
-        </div>
-      </aside>
-
-      <!-- Main Content Canvas -->
-      <main class="main-canvas">
-        <header class="page-header">
-          <div class="header-left">
-            <div class="breadcrumb-row">
-              <button type="button" id="open-sidebar-btn" class="menu-trigger-btn" aria-label="メニューを開く">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-                <span>MENU</span>
-              </button>
-              <span class="breadcrumb-mono">NENNEPAPA / 実質単価メモ</span>
-            </div>
-            <div class="title-row">
-              <h1 id="page-title">おむつ（パンツ）の実質単価</h1>
-              <span class="subtitle-meta" id="header-updated">1枚・1回あたりの単価比較</span>
-            </div>
+      <main class="blog-main">
+        <section class="blog-hero">
+          <div class="blog-hero-text">
+            <span class="breadcrumb-mono">PARENTING SCIENCE &amp; HOUSEHOLD DATA</span>
+            <h1>子育ての「難しい話」を噛み砕くメモ</h1>
+            <p>睡眠・発達心理・離乳食やアレルギーの最新研究・公的ガイドラインを保護者目線で整理し、毎日使う消耗品の底値データとあわせて記録しています。</p>
           </div>
 
-          <div class="header-controls">
-            <div class="seg-track" id="size-group" role="group" aria-label="おむつサイズ">
-              <div id="size-slider" class="seg-slider" aria-hidden="true"></div>
-              <button type="button" class="seg-btn active" data-size="M" data-idx="0" aria-pressed="true">M</button>
-              <button type="button" class="seg-btn" data-size="L" data-idx="1" aria-pressed="false">L</button>
-              <button type="button" class="seg-btn" data-size="BIG" data-idx="2" aria-pressed="false">BIG</button>
-            </div>
-
-            <button type="button" id="quick-custom-btn" class="obsidian-pill-btn">
-              <span>手入力計算</span>
-            </button>
-          </div>
-        </header>
-
-        <!-- Canonical Tablist (modern-web-guidance: single-row horizontal scroll + border-block-end ::after) -->
-        <div class="tablist-wrap">
-          <div class="tablist" role="tablist" aria-label="消耗品カテゴリ">
-            <button type="button" class="tab-btn" id="tab-diapers" role="tab" aria-selected="true" data-tab="diapers">おむつ（パンツ）</button>
-            <button type="button" class="tab-btn" id="tab-wipes" role="tab" aria-selected="false" data-tab="wipes">おしりふき・手口ふき</button>
-            <button type="button" class="tab-btn" id="tab-tissues" role="tab" aria-selected="false" data-tab="tissues">ソフトパックティッシュ</button>
-            <button type="button" class="tab-btn" id="tab-custom" role="tab" aria-selected="false" data-tab="custom">手入力で単価計算</button>
-          </div>
-        </div>
-
-        <!-- Preset Category Panel -->
-        <section id="panel-preset" role="tabpanel" aria-labelledby="tab-diapers" tabindex="0">
-          <div class="panel-body">
-            <!-- Hero Card: KPI + Live Horizontal Bar Comparison -->
-            <section class="surface-card hero-card" aria-live="polite">
-              <div class="card-head">
-                <div class="card-head-left">
-                  <h2 class="card-title">最安ライン＆実質単価比較</h2>
-                  <div class="mall-legend" aria-hidden="true">
-                    <span class="legend-item"><span class="mall-dot rakuten"></span>楽天</span>
-                    <span class="legend-item"><span class="mall-dot amazon"></span>Amazon</span>
-                    <span class="legend-item"><span class="mall-dot yahoo"></span>Yahoo!</span>
-                    <span class="legend-item"><span class="mall-dot other"></span>その他</span>
-                  </div>
-                </div>
-                <span class="condition-pill" id="best-condition">Mサイズ · 1日6枚</span>
-              </div>
-
-              <div class="hero-split">
-                <!-- Left Metrics Column -->
-                <div class="hero-kpi-col">
-                  <div>
-                    <div class="hero-kpi-row">
-                      <span class="hero-kpi-num" id="best-unit-num">-</span>
-                      <span class="hero-kpi-unit" id="best-unit-suffix">円/枚</span>
-                    </div>
-                    <div class="savings-row">
-                      <span class="lime-pill" id="savings-pct">-</span>
-                      <span class="savings-sub" id="savings-diff">-</span>
-                    </div>
-                    <p class="hero-product-caption" id="best-product">-</p>
-                  </div>
-
-                  <dl class="kpi-kv-list">
-                    <div class="kpi-kv-row">
-                      <dt>月額コスト目安（30日）</dt>
-                      <dd id="best-monthly">-</dd>
-                    </div>
-                    <div class="kpi-kv-row">
-                      <dt>年間コスト目安（365日）</dt>
-                      <dd id="best-yearly">-</dd>
-                    </div>
-                    <div class="kpi-kv-row">
-                      <dt>最安パックの持ち日数</dt>
-                      <dd id="best-days">-</dd>
-                    </div>
-                  </dl>
-                </div>
-
-                <!-- Right Slider + Visual Horizontal Bar Chart -->
-                <div class="hero-chart-col">
-                  <div class="usage-control-box">
-                    <label class="usage-label" for="daily-range">
-                      <span>1日の平均使用数</span>
-                      <span class="usage-readout">
-                        <strong id="daily-value">6</strong><span id="daily-unit">枚</span>/日
-                        <span class="usage-totals">(<span id="monthly-need">月 約180枚</span> · <span id="yearly-need">年 約2,190枚</span>)</span>
-                      </span>
-                    </label>
-                    <input type="range" id="daily-range" min="1" max="15" value="6" />
-                  </div>
-
-                  <div class="bars-container" id="price-bars" aria-label="実質単価の比較バー"></div>
-                </div>
-              </div>
-
-              <!-- Bottom Insight Banner inside Hero Card -->
-              <div class="insight-banner">
-                <div class="insight-text-wrap">
-                  <span class="insight-badge" aria-hidden="true">!</span>
-                  <p class="insight-text" id="insight-text">-</p>
-                </div>
-                <a class="obsidian-cta" id="best-cta" href="#" target="_blank" rel="noopener noreferrer nofollow">販売店で確認 →</a>
-              </div>
-            </section>
-
-            <!-- Comparison Table Card -->
-            <section class="surface-card table-card">
-              <div class="card-head">
-                <h2 class="card-title">実測価格ランキング（実質単価の安い順）</h2>
-                <span class="mono-meta" id="row-count-label">-</span>
-              </div>
-              <p class="data-note" id="data-note"></p>
-
-              <div tabindex="0" role="region" aria-labelledby="results-table-caption" class="table-wrapper">
-                <table class="price-table" id="results-table">
-                  <caption id="results-table-caption" class="sr-only">実測価格ランキング（実質単価の安い順）</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" class="col-name">商品名</th>
-                      <th scope="col">販売店・確認日</th>
-                      <th scope="col" class="num">数量</th>
-                      <th scope="col" class="num">実質価格</th>
-                      <th scope="col" class="num">実質単価</th>
-                      <th scope="col" class="num">月額目安</th>
-                      <th scope="col">リンク</th>
-                    </tr>
-                  </thead>
-                  <tbody id="results-tbody"></tbody>
-                </table>
-              </div>
-            </section>
+          <div class="search-box-wrap">
+            <label for="article-search" class="sr-only">記事・タグを検索</label>
+            <input type="search" id="article-search" class="search-input" placeholder="記事・タグを検索（例: 睡眠, 卵, おむつ）" />
           </div>
         </section>
 
-        <!-- Custom Calculator Panel -->
-        <section id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" hidden="until-found">
-          <div class="panel-body">
+        <div class="blog-controls-bar">
+          <div class="tablist-wrap" style="flex:1 1 auto;">
+            <div class="tablist" id="blog-tablist" role="tablist" aria-label="記事カテゴリ"></div>
+          </div>
+
+          <div id="active-filter-bar" class="active-filter-bar" aria-live="polite">
+            <span id="active-filter-label"></span>
+            <button type="button" id="clear-filter-btn" class="clear-filter-btn">解除</button>
+          </div>
+        </div>
+
+        <div class="blog-layout">
+          <section class="blog-feed-col" id="blog-feed-region" role="tabpanel" aria-live="polite">
+            <div id="featured-slot"></div>
+            <div id="article-feed" class="post-list"></div>
+          </section>
+
+          <aside class="blog-sidebar" aria-label="サイドバー">
+            <section class="tool-promo-card">
+              <div class="tool-promo-head">
+                <h2 class="tool-promo-title">消耗品 底値トラッカー</h2>
+                <span class="lime-pill">価格推移つき</span>
+              </div>
+              <p class="tool-promo-sub">楽天・Amazon・Yahoo!の実測価格と過去の底値履歴から、いま買い時かを計算します。</p>
+              <div class="tool-preview-list" id="tool-live-preview">
+                <div class="tool-preview-row"><span>読み込み中...</span><span class="tool-preview-val">-</span></div>
+              </div>
+              <a class="lime-cta-btn" href="tools/index.html">ツールで計算・比較する →</a>
+            </section>
+
             <section class="surface-card">
               <div class="card-head">
-                <h2 class="card-title">手入力で「1枚・1回あたりの実質単価」を計算</h2>
-                <span class="lime-pill">即時計算</span>
+                <h2 class="card-title">タグから探す</h2>
+                <span class="mono-meta" id="total-article-count">-</span>
               </div>
-              <p class="data-note">セール品や近所の店頭価格が本当にお得か、送料込み・還元ポイント差し引きで計算できます。</p>
-
-              <form class="custom-grid" onsubmit="return false;">
-                <div class="field">
-                  <label for="c-price">本体価格（円・税込）</label>
-                  <input type="number" id="c-price" value="2480" min="0" />
-                </div>
-                <div class="field">
-                  <label for="c-shipping">送料（円）</label>
-                  <input type="number" id="c-shipping" value="0" min="0" />
-                </div>
-                <div class="field">
-                  <label for="c-points">還元ポイント・値引き（円）</label>
-                  <input type="number" id="c-points" value="0" min="0" />
-                </div>
-                <div class="field">
-                  <label for="c-count">合計枚数・回数</label>
-                  <input type="number" id="c-count" value="174" min="1" />
-                </div>
-                <div class="field">
-                  <label for="c-daily">1日の使用数（月額計算用）</label>
-                  <input type="number" id="c-daily" value="6" min="1" />
-                </div>
-              </form>
-
-              <dl class="custom-kpi-strip">
-                <div class="custom-kpi-cell">
-                  <dt>実質支払額</dt>
-                  <dd id="c-net">-</dd>
-                </div>
-                <div class="custom-kpi-cell custom-kpi-highlight">
-                  <dt>1枚（1回）あたり</dt>
-                  <dd id="c-unit">-</dd>
-                </div>
-                <div class="custom-kpi-cell">
-                  <dt>月額コスト目安（30日）</dt>
-                  <dd id="c-monthly">-</dd>
-                </div>
-              </dl>
+              <div class="tag-cloud" id="tag-cloud"></div>
             </section>
-          </div>
-        </section>
 
-        <!-- Bottom Two-Column Bento Grid -->
-        <div class="bottom-bento">
-          <section class="surface-card bento-articles">
-            <div class="card-head">
-              <h2 class="card-title">実測比較・使用感メモ</h2>
-              <span class="mono-meta">5 ARTICLES</span>
-            </div>
-            <div class="bento-list">
-              <a class="bento-row" href="articles/oshirifuki-cost.html">
-                <div class="bento-row-main">
-                  <span class="bento-row-title">おしりふき・手口ふきの1枚単価比較</span>
-                  <span class="bento-row-desc">水99.9（約1.36円/枚）とあんしんGenki!・SmartAngelの実測と収納スペースの考え方</span>
-                </div>
-                <span class="bento-date">12/07</span>
-              </a>
-              <a class="bento-row" href="articles/omutsu-monthly.html">
-                <div class="bento-row-main">
-                  <span class="bento-row-title">おむつ代の月額計算と在庫半分ルール</span>
-                  <span class="bento-row-desc">1日平均枚数×30日の把握と、サイズアウトで余らせない先入れ先出しの注文基準</span>
-                </div>
-                <span class="bento-date">12/07</span>
-              </a>
-              <a class="bento-row" href="articles/softpack-tissue.html">
-                <div class="bento-row-main">
-                  <span class="bento-row-title">ソフトパックティッシュ90パックの実使用メモ</span>
-                  <span class="bento-row-desc">スマートエール（約0.159円/枚）の省スペース・空き箱ゴミゼロの効果と少量買い比較</span>
-                </div>
-                <span class="bento-date">12/07</span>
-              </a>
-              <a class="bento-row" href="articles/baby-soap-oil.html">
-                <div class="bento-row-main">
-                  <span class="bento-row-title">エルバビーバ 3品の実測価格差メモ</span>
-                  <span class="bento-row-desc">ベビーシャンプー・ウォッシュ・オイルの店舗別価格差と送料ラインの注意点</span>
-                </div>
-                <span class="bento-date">12/07</span>
-              </a>
-              <a class="bento-row" href="articles/hipseat-review.html">
-                <div class="bento-row-main">
-                  <span class="bento-row-title">napnap ヒップシート「Tran」の実使用メモ</span>
-                  <span class="bento-row-desc">腰・腕の負担軽減と折りたためる取り回し、定価横並び商品の実質最安の狙い方</span>
-                </div>
-                <span class="bento-date">12/07</span>
-              </a>
-            </div>
-          </section>
-
-          <section class="surface-card bento-rules">
-            <div class="card-head">
-              <h2 class="card-title">比較ルール＆買い方のコツ</h2>
-              <span class="mono-meta">3 RULES</span>
-            </div>
-            <ol class="rules-list">
-              <li>
-                <strong>送料込み・ポイント差し引き後の実質単価</strong>
-                <span>本体価格が安く見えても送料¥499が乗ると逆転するケースが多くあります。</span>
-              </li>
-              <li>
-                <strong>おむつは「在庫半分ルール」でサイズアウト防止</strong>
-                <span>1枚単価が最安でも余ると損失です。在庫が半分を切ったら次のセール日に注文します。</span>
-              </li>
-              <li>
-                <strong>楽天・Amazon・Yahoo!の3社を横並びで確認</strong>
-                <span>スーパーSALEやDEAL還元時は楽天、通常時や限定ケースはAmazonが安い傾向があります。</span>
-              </li>
-            </ol>
-          </section>
+            <section class="surface-card">
+              <div class="card-head">
+                <h2 class="card-title">編集方針</h2>
+                <span class="mono-meta">POLICY</span>
+              </div>
+              <ol class="rules-list">
+                <li>
+                  <strong>一次研究・公的機関の指針を明記</strong>
+                  <span>論文（JAMA / Lancet 等）や小児科学会・WHOガイドラインを出典付きで要約します。</span>
+                </li>
+                <li>
+                  <strong>消耗品は実測値＋購入実績のみ</strong>
+                  <span>送料・ポイント還元を引いた実質単価と過去履歴で、正直に買い時を比べます。</span>
+                </li>
+                <li>
+                  <strong>医療判断はかかりつけ医へ</strong>
+                  <span>アレルギー導入や発達の悩みは、記事を参考にしつつ小児科の指導を優先します。</span>
+                </li>
+              </ol>
+            </section>
+          </aside>
         </div>
 
-        <!-- Clean Policy Footer inside Workspace -->
         <footer class="workspace-footer">
           <div class="footer-grid">
             <div>
               <h3>運営者情報</h3>
-              <p>ねんね不足パパの消耗品メモ（<a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>）</p>
-              <p>子育て家庭向けに、実際に購入・使用した日用品・ベビー消耗品の実測単価とコスト計算ツールを公開しています。</p>
+              <p>ねんね不足パパの育児ノート（<a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>）</p>
+              <p>育児に関する研究・ガイドラインの噛み砕き記事と、子育て消耗品の実測単価・底値比較ツールを公開しています。</p>
             </div>
             <div>
-              <h3>免責事項・広告表記</h3>
-              <p>当サイトはアフィリエイトプログラム（Amazonアソシエイト、楽天アフィリエイト、もしもアフィリエイト等）を利用して商品を紹介する場合があります。掲載価格・ポイント還元・在庫状況は確認時点のものであり、最新条件は各販売ページでご確認ください。</p>
+              <h3>免責事項・医療・広告表記</h3>
+              <p>記事内の健康・発達情報は一般的な研究概要であり、診断や個別指導を行うものではありません。当サイトはアフィリエイトプログラム（Amazonアソシエイト、楽天アフィリエイト、もしもアフィリエイト等）を利用して商品を紹介する場合があります。</p>
             </div>
             <div>
               <h3>プライバシーポリシー</h3>
-              <p>入力された数値はブラウザ内のみで計算され、サーバーへ送信・保存されません。リンク先サイトにおけるCookie等の取り扱いは各提供元のポリシーに準じます。</p>
+              <p>検索入力や計算ツールの数値はブラウザ内のみで処理され、サーバーへ送信・保存されません。リンク先におけるCookie等の取り扱いは各提供元のポリシーに準じます。</p>
             </div>
           </div>
-          <p class="copyright">&copy; 2026 ねんね不足パパの消耗品メモ</p>
+          <p class="copyright">&copy; 2026 ねんね不足パパの育児ノート</p>
         </footer>
       </main>
     </div>
   </div>
 
-  <script src="app.js?v=20261207-4"></script>
+  <script src="blog.js?v=20261207-5"></script>
 </body>
 </html>

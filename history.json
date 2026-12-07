@@ -1,0 +1,60 @@
+{
+  "updatedAt": "2026-12-07",
+  "tracks": {
+    "diapers-M": {
+      "label": "おむつ Mサイズ（最安推移）",
+      "unit": "円/枚",
+      "series": [
+        { "date": "11/23", "unitPrice": 25.12, "note": "マミーポコ3個 楽天24" },
+        { "date": "11/25", "unitPrice": 14.13, "note": "Genki! 3個 アイリス公式（最安）" },
+        { "date": "12/03", "unitPrice": 15.79, "note": "Genki! 大容量 暮らし健康" },
+        { "date": "12/07", "unitPrice": 14.13, "note": "Genki! 3個 最安継続" }
+      ]
+    },
+    "diapers-L": {
+      "label": "おむつ Lサイズ（最安推移）",
+      "unit": "円/枚",
+      "series": [
+        { "date": "11/25", "unitPrice": 18.62, "note": "Genki! 3個 アイリス公式（最安）" },
+        { "date": "11/27", "unitPrice": 25.71, "note": "Genki! 大容量 Yahoo!" },
+        { "date": "12/03", "unitPrice": 18.80, "note": "Genki! 大容量 楽天" },
+        { "date": "12/07", "unitPrice": 18.62, "note": "Genki! 3個 最安継続" }
+      ]
+    },
+    "diapers-BIG": {
+      "label": "おむつ BIGサイズ（最安推移）",
+      "unit": "円/枚",
+      "series": [
+        { "date": "11/25", "unitPrice": 21.56, "note": "Genki! 3個 アイリス公式（最安）" },
+        { "date": "12/03", "unitPrice": 21.93, "note": "Genki! 大容量 楽天" },
+        { "date": "12/07", "unitPrice": 21.56, "note": "Genki! 3個 最安継続" }
+      ]
+    },
+    "wipes": {
+      "label": "おしり・手口ふき（最安推移）",
+      "unit": "円/枚",
+      "series": [
+        { "date": "11/22", "unitPrice": 1.28, "note": "水99.9 20個 楽天セール" },
+        { "date": "12/01", "unitPrice": 0.99, "note": "あんしんGenki! Yahoo!最安" },
+        { "date": "12/04", "unitPrice": 1.36, "note": "水99.9 楽天DEAL後（最安0.99継続）" }
+      ]
+    },
+    "tissues": {
+      "label": "ソフトパックティッシュ（最安推移）",
+      "unit": "円/枚",
+      "series": [
+        { "date": "12/02", "unitPrice": 0.159, "note": "スマートエール90個 楽天（最安）" },
+        { "date": "12/07", "unitPrice": 0.159, "note": "スマートエール90個 最安継続" }
+      ]
+    },
+    "daily": {
+      "label": "ベビーソープ・スキンケア（最安推移）",
+      "unit": "円/ml",
+      "series": [
+        { "date": "11/24", "unitPrice": 15.34, "note": "エルバビーバ シャンプー 楽天24" },
+        { "date": "11/27", "unitPrice": 11.06, "note": "ボディウォッシュ Amazon" },
+        { "date": "12/04", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco（過去最安）" }
+      ]
+    }
+  }
+}

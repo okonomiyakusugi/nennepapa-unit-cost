@@ -1,4 +1,5 @@
 let priceData = null;
+let historyData = null;
 let currentTab = "diapers";
 let currentSize = "M";
 
@@ -21,8 +22,13 @@ const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
 async function init() {
   try {
-    const res = await fetch("prices.json?v=20261207-4", { cache: "no-store" });
-    priceData = await res.json();
+    const [pRes, hRes] = await Promise.all([
+      fetch("../prices.json?v=20261207-5", { cache: "no-store" }),
+      fetch("../history.json?v=20261207-5", { cache: "no-store" })
+    ]);
+    priceData = await pRes.json();
+    historyData = await hRes.json();
+
     document.getElementById("updated-at").textContent = priceData.updatedAt;
     document.getElementById("data-note").textContent = priceData.note;
     updateSidebarCounts();
@@ -31,7 +37,16 @@ async function init() {
     setupSizeSegmented();
     setupRange();
     setupCustomCalc();
-    applyTab("diapers", "tab-diapers");
+
+    const params = new URLSearchParams(window.location.search);
+    const reqCat = params.get("cat");
+    const initialCat = reqCat && (reqCat === "custom" || priceData.categories[reqCat]) ? reqCat : "diapers";
+    const initialTabBtn = document.getElementById(`tab-${initialCat}`);
+    if (initialTabBtn) {
+      selectTab(initialTabBtn);
+    } else {
+      applyTab("diapers", "tab-diapers");
+    }
   } catch (err) {
     resultsTbody.innerHTML = '<tr><td colspan="7">価格データの読み込みに失敗しました。</td></tr>';
     console.error(err);
@@ -43,9 +58,13 @@ function updateSidebarCounts() {
   const countDiaperM = cats.diapers.items.reduce((acc, it) => acc + ((it.variants.M && it.variants.M.offers.length) || 0), 0);
   const countWipes = cats.wipes.items.reduce((acc, it) => acc + it.offers.length, 0);
   const countTissues = cats.tissues.items.reduce((acc, it) => acc + it.offers.length, 0);
+  const countDaily = cats.daily ? cats.daily.items.reduce((acc, it) => acc + it.offers.length, 0) : 0;
+
   document.getElementById("badge-diapers").textContent = countDiaperM;
   document.getElementById("badge-wipes").textContent = countWipes;
   document.getElementById("badge-tissues").textContent = countTissues;
+  const dailyBadge = document.getElementById("badge-daily");
+  if (dailyBadge) dailyBadge.textContent = countDaily;
 }
 
 function setupSidebar() {
@@ -209,6 +228,9 @@ function getShortItemLabel(name) {
   if (name.includes("スマートエール")) return "スマートエール 90";
   if (name.includes("ハロー") && name.includes("4個")) return "ハロー 4個";
   if (name.includes("ハロー") && name.includes("100個")) return "ハロー 100個";
+  if (name.includes("シャンプー")) return "シャンプー 235ml";
+  if (name.includes("ボディウォッシュ")) return "ウォッシュ 235ml";
+  if (name.includes("オイル")) return "オイル 120ml";
   return name.replace(/（[^）]+）/g, "").slice(0, 12);
 }
 
@@ -218,6 +240,78 @@ function getShortShopName(shop) {
   if (shop.startsWith("Yahoo!")) return "Yahoo!";
   if (shop.startsWith("ヨドバシ")) return "ヨドバシ";
   return shop;
+}
+
+function renderHistoryPanel(currentBestUnit) {
+  const histKey = currentTab === "diapers" ? `diapers-${currentSize}` : currentTab;
+  const track = historyData && historyData.tracks && historyData.tracks[histKey];
+  const panel = document.getElementById("history-panel");
+  const signalEl = document.getElementById("buy-signal");
+  const statsEl = document.getElementById("history-stats");
+  const titleEl = document.getElementById("history-title");
+  const sparkWrap = document.getElementById("sparkline-wrap");
+
+  if (!track || !track.series || track.series.length === 0) {
+    panel.style.display = "none";
+    return;
+  }
+
+  panel.style.display = "flex";
+  titleEl.textContent = track.label;
+
+  const prices = track.series.map((p) => p.unitPrice);
+  const histMin = Math.min(...prices);
+  const histMax = Math.max(...prices);
+  const histAvg = prices.reduce((a, b) => a + b, 0) / prices.length;
+
+  signalEl.classList.remove("buy-signal-best", "buy-signal-ok", "buy-signal-wait");
+  if (currentBestUnit <= histMin * 1.02) {
+    signalEl.textContent = "◎ 過去最安圏（いま買い時）";
+    signalEl.classList.add("buy-signal-best");
+  } else if (currentBestUnit <= histAvg) {
+    signalEl.textContent = "○ 平均以下";
+    signalEl.classList.add("buy-signal-ok");
+  } else {
+    signalEl.textContent = "△ やや高め（セール待ち）";
+    signalEl.classList.add("buy-signal-wait");
+  }
+
+  const fmt = (n) => (n < 1 ? n.toFixed(3) : n.toFixed(2));
+  statsEl.textContent = `記録最安 ${fmt(histMin)}${track.unit} / 平均 ${fmt(histAvg)}${track.unit} / 最高 ${fmt(histMax)}${track.unit}（${track.series.length}時点）`;
+
+  const w = 220;
+  const h = 52;
+  const padX = 12;
+  const padY = 10;
+  const spanY = Math.max(0.001, histMax - histMin);
+  const n = track.series.length;
+
+  const pts = track.series.map((pt, i) => {
+    const x = n === 1 ? w / 2 : padX + (i / (n - 1)) * (w - padX * 2);
+    const y = histMax === histMin ? h / 2 : padY + (1 - (pt.unitPrice - histMin) / spanY) * (h - padY * 2);
+    return { x, y, ...pt };
+  });
+
+  const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+
+  sparkWrap.innerHTML = `
+    <svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escapeHtml(track.label)}の推移グラフ">
+      <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#DCE2E9" stroke-width="1" stroke-dasharray="2 2" />
+      <polyline fill="none" stroke="#1C1E21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />
+      ${pts.map((p, idx) => {
+        const isMin = p.unitPrice === histMin;
+        const fill = isMin ? "#C7F267" : "#FFFFFF";
+        const stroke = "#1C1E21";
+        return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${idx === pts.length - 1 ? 4 : 3}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"><title>${p.date}: ${fmt(p.unitPrice)}${track.unit} (${escapeHtml(p.note)})</title></circle>`;
+      }).join("")}
+    </svg>
+    <div class="history-stats" style="display:flex;flex-direction:column;gap:2px;font-size:0.6875rem;">
+      <span>開始 ${first.date}: ${fmt(first.unitPrice)}</span>
+      <span>最新 ${last.date}: ${fmt(last.unitPrice)}</span>
+    </div>
+  `;
 }
 
 function renderPreset() {
@@ -294,7 +388,7 @@ function renderPreset() {
     document.getElementById("savings-pct").textContent = `最安 -${pctSave}%`;
     document.getElementById("savings-diff").textContent = `最高値と月¥${monthlyDiff.toLocaleString()}差`;
     document.getElementById("insight-text").textContent =
-      `最安（${best.unitPrice.toFixed(2)}円）と最高値（${worst.unitPrice.toFixed(2)}円）で年間 約¥${yearlyDiff.toLocaleString()} の差。サイズアウト防止に在庫半分ルールが安全です。`;
+      `最安（${best.unitPrice.toFixed(2)}円）と最高値（${worst.unitPrice.toFixed(2)}円）で年間 約¥${yearlyDiff.toLocaleString()} の差。送料・還元込みの実質価格で比較しています。`;
   } else {
     document.getElementById("savings-pct").textContent = "最安モデル";
     document.getElementById("savings-diff").textContent = "単一データ";
@@ -305,6 +399,8 @@ function renderPreset() {
   const bestCta = document.getElementById("best-cta");
   bestCta.href = best.url;
   bestCta.textContent = getMallActionLabel(best.mall);
+
+  renderHistoryPanel(best.unitPrice);
 
   const maxUnit = Math.max(...rows.map((r) => r.unitPrice), 0.01);
   priceBars.innerHTML = rows
@@ -348,7 +444,7 @@ function renderPreset() {
             </div>
           </td>
           <td class="num"><div class="cell-val">${r.count.toLocaleString()}${cat.unit}<span class="sub-meta">約${daysPerPack}日分</span></div></td>
-          <td class="num"><div class="cell-val">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 還元${r.points}pt</span></div></td>
+          <td class="num"><div class="cell-val">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 送料¥${r.shipping.toLocaleString()} / 還元${r.points}pt</span></div></td>
           <td class="num"><span class="unit-strong">${r.unitPrice.toFixed(2)}円</span></td>
           <td class="num">約¥${monthlyCost.toLocaleString()}</td>
           <td><a class="row-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
