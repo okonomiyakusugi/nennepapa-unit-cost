@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>子育て消耗品 実質単価＆月額コスト計算機 | ねんね不足パパの消耗品メモ</title>
+  <meta name="description" content="おむつ・おしりふき・ソフトパックティッシュの1枚単価と月額・年間コストを自動計算。楽天・Amazon・Yahoo!の実測価格データをもとに最安ラインを比較できます。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand-row">
+        <span class="badge">実測データ更新: <span id="updated-at">-</span></span>
+        <a class="note-link" href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note「ねんね不足パパの消耗品メモ」</a>
+      </div>
+      <h1>子育て消耗品 実質単価＆月額コスト計算機</h1>
+      <p class="subtitle">1日の使用枚数とサイズを選ぶだけで、月間・年間の消費量と「1枚あたりの実質単価（送料・ポイント考慮）」を比較できます。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="消耗品カテゴリ">
+      <button class="tab-btn active" data-tab="diapers" role="tab" aria-selected="true">おむつ（パンツ）</button>
+      <button class="tab-btn" data-tab="wipes" role="tab" aria-selected="false">おしりふき・手口ふき</button>
+      <button class="tab-btn" data-tab="tissues" role="tab" aria-selected="false">ソフトパックティッシュ</button>
+      <button class="tab-btn" data-tab="custom" role="tab" aria-selected="false">手入力で単価計算</button>
+    </nav>
+
+    <!-- プリセット比較＆計算セクション -->
+    <section id="preset-panel" class="card">
+      <div class="controls-grid">
+        <div class="control-group" id="size-group">
+          <label for="size-select">おむつサイズ</label>
+          <div class="size-pills" id="size-pills">
+            <button type="button" class="pill active" data-size="M">M</button>
+            <button type="button" class="pill" data-size="L">L</button>
+            <button type="button" class="pill" data-size="BIG">BIG</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="daily-range">
+            1日の平均使用数: <strong id="daily-value">6</strong> <span id="daily-unit">枚</span>/日
+          </label>
+          <input type="range" id="daily-range" min="1" max="15" value="6" />
+          <div class="range-hints">
+            <span id="monthly-need">月間 約180枚</span>
+            <span id="yearly-need">年間 約2,190枚</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-banner" id="summary-banner">
+        <div class="summary-item">
+          <span class="summary-label">現在の最安ライン（実質単価）</span>
+          <strong class="summary-val" id="best-unit">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">あなたの月額目安</span>
+          <strong class="summary-val" id="best-monthly">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">あなたの年間目安</span>
+          <strong class="summary-val" id="best-yearly">-</strong>
+        </div>
+      </div>
+
+      <h2 class="section-title">実測価格ランキング（安い順）</h2>
+      <p class="data-note" id="data-note"></p>
+      <div id="results-list" class="results-list"></div>
+    </section>
+
+    <!-- カスタム手入力計算セクション -->
+    <section id="custom-panel" class="card hidden">
+      <h2 class="section-title">手入力で「1枚/1回あたりの実質単価」を計算</h2>
+      <p class="data-note">セール品や近所のドラッグストアの商品が本当にお得か、その場で計算できます。</p>
+      <div class="custom-grid">
+        <div class="field">
+          <label for="c-price">本体価格（円・税込）</label>
+          <input type="number" id="c-price" value="2480" min="0" />
+        </div>
+        <div class="field">
+          <label for="c-shipping">送料（円）</label>
+          <input type="number" id="c-shipping" value="0" min="0" />
+        </div>
+        <div class="field">
+          <label for="c-points">還元ポイント・クーポン値引き（円）</label>
+          <input type="number" id="c-points" value="0" min="0" />
+        </div>
+        <div class="field">
+          <label for="c-count">合計枚数・回数（例：80枚×3袋＝240）</label>
+          <input type="number" id="c-count" value="174" min="1" />
+        </div>
+        <div class="field">
+          <label for="c-daily">1日の使用数（月額計算用）</label>
+          <input type="number" id="c-daily" value="6" min="1" />
+        </div>
+      </div>
+      <div class="summary-banner">
+        <div class="summary-item">
+          <span class="summary-label">実質支払額</span>
+          <strong class="summary-val" id="c-net">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">1枚（1回）あたり</span>
+          <strong class="summary-val" id="c-unit">-</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">月額コスト目安（30日）</span>
+          <strong class="summary-val" id="c-monthly">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 解説コンテンツ（検索＆審査対応） -->
+    <section class="card info-card">
+      <h2 class="section-title">失敗しない消耗品コストの比べ方</h2>
+      <ul class="tips-list">
+        <li><strong>本体価格ではなく「送料込み・ポイント還元後の実質単価」で比べる：</strong>一見安く見えても送料¥499が乗ると逆転することがよくあります。</li>
+        <li><strong>おむつは「サイズアウト前の残量」を確認してから大容量を買う：</strong>1枚単価が安くてもサイズアウトで余ると損失になります。在庫が半分を切ったら次のセール日に注文するのが安全です。</li>
+        <li><strong>楽天・Amazon・Yahoo!の3社を横並びで見る：</strong>スーパーSALEやDEAL還元時は楽天が最安になりやすく、通常時や限定ケースはAmazonが安い傾向があります。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>運営者情報</h3>
+          <p>運営：ねんね不足パパの消耗品メモ（<a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note公式ページ</a>）</p>
+          <p>子育て家庭向けに、実際に買って使った日用品・ベビー消耗品の実測単価とコスト計算ツールを公開しています。</p>
+        </div>
+        <div>
+          <h3>免責事項・広告表記</h3>
+          <p>当サイトはアフィリエイトプログラム（Amazonアソシエイト、楽天アフィリエイト、もしもアフィリエイト等）を利用して商品を紹介する場合があります。掲載価格・ポイント還元・在庫状況は確認時点のものであり、最新の販売条件は各販売ページにてご確認ください。</p>
+        </div>
+        <div>
+          <h3>プライバシーポリシー</h3>
+          <p>当サイトでは入力された数値（使用枚数・価格等）をお使いのブラウザ内のみで計算しており、サーバーへ送信・保存することはありません。第三者配信の広告サービスやリンク先サイトにおけるCookie等の取り扱いは各提供元のポリシーに準じます。</p>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 ねんね不足パパの消耗品メモ</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

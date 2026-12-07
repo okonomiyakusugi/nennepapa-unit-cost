@@ -1,0 +1,161 @@
+{
+  "updatedAt": "2026-12-07",
+  "note": "価格は各ECサイトの実測確認値（送料・ポイント還元考慮後の実質目安を含む）。セールや在庫状況により変動します。",
+  "categories": {
+    "diapers": {
+      "label": "おむつ（パンツ）",
+      "unit": "枚",
+      "defaultDaily": 6,
+      "minDaily": 1,
+      "maxDaily": 15,
+      "sizes": ["M", "L", "BIG"],
+      "items": [
+        {
+          "id": "genki-3p-iris",
+          "name": "ネピア Genki! パンツ 3個セット",
+          "brand": "Genki!",
+          "variants": {
+            "M": {
+              "count": 174,
+              "offers": [
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-11-25", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
+              ]
+            },
+            "L": {
+              "count": 132,
+              "offers": [
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-11-25", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
+                { "shop": "Amazon（3個126枚目安）", "mall": "amazon", "price": 3889, "shipping": 0, "points": 0, "checkedAt": "2026-11-27", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" },
+                { "shop": "Yahoo!ショッピング", "mall": "yahoo", "price": 4059, "shipping": 0, "points": 0, "checkedAt": "2026-11-25", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" }
+              ]
+            },
+            "BIG": {
+              "count": 114,
+              "offers": [
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-11-25", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
+              ]
+            }
+          }
+        },
+        {
+          "id": "genki-bulk",
+          "name": "ネピア Genki! パンツ 大容量ケース",
+          "brand": "Genki!",
+          "variants": {
+            "M": {
+              "count": 300,
+              "offers": [
+                { "shop": "楽天市場（暮らし健康ネット館）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-03", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+300%E6%9E%9A/" },
+                { "shop": "Amazon", "mall": "amazon", "price": 6980, "shipping": 0, "points": 0, "checkedAt": "2026-11-26", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+M+300%E6%9E%9A" }
+              ]
+            },
+            "L": {
+              "count": 252,
+              "offers": [
+                { "shop": "楽天市場（暮らし健康ネット館）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-03", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+252%E6%9E%9A/" },
+                { "shop": "Yahoo!ショッピング（LOHACO）", "mall": "yahoo", "price": 6480, "shipping": 0, "points": 0, "checkedAt": "2026-11-27", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L+252%E6%9E%9A" }
+              ]
+            },
+            "BIG": {
+              "count": 216,
+              "offers": [
+                { "shop": "楽天市場（暮らし健康ネット館）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-03", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+216%E6%9E%9A/" }
+              ]
+            }
+          }
+        },
+        {
+          "id": "mamypoko-3p",
+          "name": "マミーポコ パンツ ドラえもん 3個セット",
+          "brand": "マミーポコ",
+          "variants": {
+            "M": {
+              "count": 222,
+              "offers": [
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-07", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定144枚ケース）", "mall": "amazon", "price": 3079, "shipping": 0, "points": 0, "customCount": 144, "checkedAt": "2026-12-07", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M" },
+                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-07", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M+3%E5%80%8B" }
+              ]
+            },
+            "L": {
+              "count": 186,
+              "offers": [
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-07", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定160枚ケース）", "mall": "amazon", "price": 3887, "shipping": 0, "points": 0, "customCount": 160, "checkedAt": "2026-12-07", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+L" },
+                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-07", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+L+3%E5%80%8B" }
+              ]
+            },
+            "BIG": {
+              "count": 162,
+              "offers": [
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-07", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定136枚ケース）", "mall": "amazon", "price": 3887, "shipping": 0, "points": 0, "customCount": 136, "checkedAt": "2026-12-07", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG" },
+                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-07", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG+3%E5%80%8B" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "wipes": {
+      "label": "おしりふき・手口ふき",
+      "unit": "枚",
+      "defaultDaily": 15,
+      "minDaily": 1,
+      "maxDaily": 40,
+      "items": [
+        {
+          "id": "anshin-genki-mouth",
+          "name": "あんしんGenki! 手口ふき 80枚×30個（2,400枚）",
+          "count": 2400,
+          "offers": [
+            { "shop": "Yahoo!ショッピング", "mall": "yahoo", "price": 2380, "shipping": 0, "points": 0, "checkedAt": "2026-12-01", "url": "https://shopping.yahoo.co.jp/search?p=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
+            { "shop": "Amazon", "mall": "amazon", "price": 2768, "shipping": 0, "points": 0, "checkedAt": "2026-12-01", "url": "https://www.amazon.co.jp/s?k=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
+            { "shop": "楽天市場（ゆにでのこづち）", "mall": "rakuten", "price": 2780, "shipping": 0, "points": 0, "checkedAt": "2026-12-01", "url": "https://search.rakuten.co.jp/search/mall/%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D/" }
+          ]
+        },
+        {
+          "id": "lec-water999",
+          "name": "レック 水99.9 おしりふき 80枚×20個（1,600枚）",
+          "count": 1600,
+          "offers": [
+            { "shop": "楽天市場（レックダイレクト）", "mall": "rakuten", "price": 2280, "shipping": 0, "points": 100, "checkedAt": "2026-12-04", "url": "https://item.rakuten.co.jp/lecdirect/e163_999fun20p/" }
+          ]
+        }
+      ]
+    },
+    "tissues": {
+      "label": "ソフトパックティッシュ",
+      "unit": "枚",
+      "defaultDaily": 30,
+      "minDaily": 5,
+      "maxDaily": 100,
+      "items": [
+        {
+          "id": "smart-yell-90",
+          "name": "スマートエール ソフトパックティッシュ 150組×90パック（27,000枚）",
+          "count": 27000,
+          "offers": [
+            { "shop": "楽天市場（快適ホームライフ）", "mall": "rakuten", "price": 4301, "shipping": 0, "points": 39, "checkedAt": "2026-12-02", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB+90%E3%83%91%E3%83%83%E3%82%AF/" }
+          ]
+        },
+        {
+          "id": "hello-4",
+          "name": "ハロー ソフトパックティッシュ 150組×4個（1,200枚）",
+          "count": 1200,
+          "offers": [
+            { "shop": "ヨドバシ.com", "mall": "other", "price": 200, "shipping": 0, "points": 20, "checkedAt": "2026-12-02", "url": "https://www.yodobashi.com/" }
+          ]
+        },
+        {
+          "id": "hello-100",
+          "name": "ハロー ソフトパックティッシュ 150組×100個（30,000枚）",
+          "count": 30000,
+          "offers": [
+            { "shop": "Amazon", "mall": "amazon", "price": 5152, "shipping": 0, "points": 0, "checkedAt": "2026-12-02", "url": "https://www.amazon.co.jp/s?k=%E3%83%8F%E3%83%AD%E3%83%BC+%E3%82%BD%E3%83%95%E3%83%88%E3%83%91%E3%83%83%E3%82%AF%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5" }
+          ]
+        }
+      ]
+    }
+  }
+}
