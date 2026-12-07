@@ -3,32 +3,78 @@ let currentTab = "diapers";
 let currentSize = "M";
 
 const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const sideNavButtons = Array.from(document.querySelectorAll("[data-sync-tab]"));
 const presetPanel = document.getElementById("panel-preset");
 const customPanel = document.getElementById("panel-custom");
 const sizeGroup = document.getElementById("size-group");
-const sizePills = document.getElementById("size-pills");
+const sizeSlider = document.getElementById("size-slider");
+const sizeButtons = Array.from(document.querySelectorAll(".seg-btn"));
 const dailyRange = document.getElementById("daily-range");
 const dailyValue = document.getElementById("daily-value");
 const dailyUnit = document.getElementById("daily-unit");
 const monthlyNeed = document.getElementById("monthly-need");
 const yearlyNeed = document.getElementById("yearly-need");
 const resultsTbody = document.getElementById("results-tbody");
+const priceBars = document.getElementById("price-bars");
+const sidebar = document.getElementById("workspace-sidebar");
+const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
 async function init() {
   try {
-    const res = await fetch("prices.json?v=20261207-3", { cache: "no-store" });
+    const res = await fetch("prices.json?v=20261207-4", { cache: "no-store" });
     priceData = await res.json();
     document.getElementById("updated-at").textContent = priceData.updatedAt;
     document.getElementById("data-note").textContent = priceData.note;
+    updateSidebarCounts();
     setupTabs();
-    setupSizePills();
+    setupSidebar();
+    setupSizeSegmented();
     setupRange();
     setupCustomCalc();
-    applyTab("diapers");
+    applyTab("diapers", "tab-diapers");
   } catch (err) {
     resultsTbody.innerHTML = '<tr><td colspan="7">価格データの読み込みに失敗しました。</td></tr>';
     console.error(err);
   }
+}
+
+function updateSidebarCounts() {
+  const cats = priceData.categories;
+  const countDiaperM = cats.diapers.items.reduce((acc, it) => acc + ((it.variants.M && it.variants.M.offers.length) || 0), 0);
+  const countWipes = cats.wipes.items.reduce((acc, it) => acc + it.offers.length, 0);
+  const countTissues = cats.tissues.items.reduce((acc, it) => acc + it.offers.length, 0);
+  document.getElementById("badge-diapers").textContent = countDiaperM;
+  document.getElementById("badge-wipes").textContent = countWipes;
+  document.getElementById("badge-tissues").textContent = countTissues;
+}
+
+function setupSidebar() {
+  const openBtn = document.getElementById("open-sidebar-btn");
+  const closeBtn = document.getElementById("close-sidebar-btn");
+  if (openBtn) openBtn.addEventListener("click", () => toggleSidebar(true));
+  if (closeBtn) closeBtn.addEventListener("click", () => toggleSidebar(false));
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener("click", () => toggleSidebar(false));
+
+  sideNavButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetBtn = document.getElementById(`tab-${btn.dataset.syncTab}`);
+      if (targetBtn) selectTab(targetBtn);
+      toggleSidebar(false);
+    });
+  });
+
+  const quickCustomBtn = document.getElementById("quick-custom-btn");
+  if (quickCustomBtn) {
+    quickCustomBtn.addEventListener("click", () => {
+      selectTab(document.getElementById("tab-custom"));
+    });
+  }
+}
+
+function toggleSidebar(open) {
+  if (!sidebar || !sidebarBackdrop) return;
+  sidebar.classList.toggle("open", open);
+  sidebarBackdrop.classList.toggle("open", open);
 }
 
 function setupTabs() {
@@ -61,20 +107,27 @@ function selectTab(selectedBtn) {
   tabButtons.forEach((b) => {
     b.setAttribute("aria-selected", b === selectedBtn ? "true" : "false");
   });
+  sideNavButtons.forEach((sb) => {
+    sb.classList.toggle("active", sb.dataset.syncTab === selectedBtn.dataset.tab);
+  });
   selectedBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
   applyTab(selectedBtn.dataset.tab, selectedBtn.id);
 }
 
-function setupSizePills() {
-  sizePills.querySelectorAll(".seg-btn").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      sizePills.querySelectorAll(".seg-btn").forEach((p) => {
-        p.classList.remove("active");
-        p.setAttribute("aria-pressed", "false");
+function setupSizeSegmented() {
+  sizeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sizeButtons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
       });
-      pill.classList.add("active");
-      pill.setAttribute("aria-pressed", "true");
-      currentSize = pill.dataset.size;
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      currentSize = btn.dataset.size;
+      const idx = Number(btn.dataset.idx) || 0;
+      if (sizeSlider) {
+        sizeSlider.style.transform = `translateX(${idx * 100}%)`;
+      }
       renderPreset();
     });
   });
@@ -102,7 +155,11 @@ function setupRange() {
 
 function applyTab(tab, tabId = "tab-diapers") {
   currentTab = tab;
+  const pageTitle = document.getElementById("page-title");
+
   if (tab === "custom") {
+    pageTitle.textContent = "手入力で単価計算";
+    sizeGroup.style.display = "none";
     presetPanel.hidden = "until-found";
     presetPanel.removeAttribute("tabindex");
     customPanel.hidden = false;
@@ -118,7 +175,8 @@ function applyTab(tab, tabId = "tab-diapers") {
   presetPanel.setAttribute("aria-labelledby", tabId);
 
   const cat = priceData.categories[tab];
-  sizeGroup.style.display = cat.sizes ? "block" : "none";
+  pageTitle.textContent = `${cat.label}の実質単価`;
+  sizeGroup.style.display = cat.sizes ? "grid" : "none";
   dailyRange.min = cat.minDaily;
   dailyRange.max = cat.maxDaily;
   dailyRange.value = cat.defaultDaily;
@@ -129,10 +187,10 @@ function applyTab(tab, tabId = "tab-diapers") {
 }
 
 function getMallActionLabel(mall) {
-  if (mall === "rakuten") return "楽天で最新価格を見る";
-  if (mall === "amazon") return "Amazonで最新価格を見る";
-  if (mall === "yahoo") return "Yahoo!で最新価格を見る";
-  return "販売店で最新価格を見る";
+  if (mall === "rakuten") return "楽天で最新価格を見る →";
+  if (mall === "amazon") return "Amazonで最新価格を見る →";
+  if (mall === "yahoo") return "Yahoo!で最新価格を見る →";
+  return "販売店で最新価格を見る →";
 }
 
 function getMallShortLabel(mall) {
@@ -142,14 +200,34 @@ function getMallShortLabel(mall) {
   return "販売店で確認";
 }
 
+function getShortItemLabel(name) {
+  if (name.includes("Genki!") && name.includes("3個")) return "Genki! 3個";
+  if (name.includes("Genki!") && name.includes("大容量")) return "Genki! 大容量";
+  if (name.includes("マミーポコ")) return "マミーポコ 3個";
+  if (name.includes("あんしんGenki")) return "あんしんGenki!";
+  if (name.includes("水99.9")) return "水99.9 20個";
+  if (name.includes("スマートエール")) return "スマートエール 90";
+  if (name.includes("ハロー") && name.includes("4個")) return "ハロー 4個";
+  if (name.includes("ハロー") && name.includes("100個")) return "ハロー 100個";
+  return name.replace(/（[^）]+）/g, "").slice(0, 12);
+}
+
+function getShortShopName(shop) {
+  if (shop.startsWith("楽天市場")) return "楽天";
+  if (shop.startsWith("Amazon")) return "Amazon";
+  if (shop.startsWith("Yahoo!")) return "Yahoo!";
+  if (shop.startsWith("ヨドバシ")) return "ヨドバシ";
+  return shop;
+}
+
 function renderPreset() {
   const cat = priceData.categories[currentTab];
   const daily = Number(dailyRange.value);
   const monthlyQty = daily * 30;
   const yearlyQty = daily * 365;
 
-  monthlyNeed.textContent = `月間 約${monthlyQty.toLocaleString()}${cat.unit}`;
-  yearlyNeed.textContent = `年間 約${yearlyQty.toLocaleString()}${cat.unit}`;
+  monthlyNeed.textContent = `月 約${monthlyQty.toLocaleString()}${cat.unit}`;
+  yearlyNeed.textContent = `年 約${yearlyQty.toLocaleString()}${cat.unit}`;
 
   const rows = [];
   cat.items.forEach((item) => {
@@ -189,23 +267,66 @@ function renderPreset() {
 
   if (rows.length === 0) {
     resultsTbody.innerHTML = '<tr><td colspan="7">該当するデータがありません。</td></tr>';
+    priceBars.innerHTML = "";
     return;
   }
 
   const best = rows[0];
+  const worst = rows[rows.length - 1];
+  const bestDays = Math.max(1, Math.round(best.count / daily));
   const condLabel = cat.sizes
-    ? `いまの最安（${currentSize}サイズ・1日${daily}${cat.unit}）`
-    : `いまの最安（1日${daily}${cat.unit}）`;
+    ? `${currentSize}サイズ · 1日${daily}${cat.unit}`
+    : `1日${daily}${cat.unit}`;
+
   document.getElementById("best-condition").textContent = condLabel;
   document.getElementById("best-unit-num").textContent = best.unitPrice.toFixed(2);
   document.getElementById("best-unit-suffix").textContent = `円/${cat.unit}`;
   document.getElementById("best-monthly").textContent = `約¥${Math.round(best.unitPrice * monthlyQty).toLocaleString()}`;
   document.getElementById("best-yearly").textContent = `約¥${Math.round(best.unitPrice * yearlyQty).toLocaleString()}`;
-  document.getElementById("best-product").textContent = `${best.name} ・ ${best.shop}`;
+  document.getElementById("best-days").textContent = `約${bestDays}日分（${best.count.toLocaleString()}${cat.unit}）`;
+  document.getElementById("best-product").textContent = `${best.name} · ${best.shop}`;
+  document.getElementById("row-count-label").textContent = `${rows.length}件を比較中`;
+
+  if (rows.length > 1 && worst.unitPrice > best.unitPrice) {
+    const pctSave = Math.round(((worst.unitPrice - best.unitPrice) / worst.unitPrice) * 100);
+    const monthlyDiff = Math.round((worst.unitPrice - best.unitPrice) * monthlyQty);
+    const yearlyDiff = Math.round((worst.unitPrice - best.unitPrice) * yearlyQty);
+    document.getElementById("savings-pct").textContent = `最安 -${pctSave}%`;
+    document.getElementById("savings-diff").textContent = `最高値と月¥${monthlyDiff.toLocaleString()}差`;
+    document.getElementById("insight-text").textContent =
+      `最安（${best.unitPrice.toFixed(2)}円）と最高値（${worst.unitPrice.toFixed(2)}円）で年間 約¥${yearlyDiff.toLocaleString()} の差。サイズアウト防止に在庫半分ルールが安全です。`;
+  } else {
+    document.getElementById("savings-pct").textContent = "最安モデル";
+    document.getElementById("savings-diff").textContent = "単一データ";
+    document.getElementById("insight-text").textContent =
+      "送料込み・ポイント還元後の実質単価で比較しています。";
+  }
 
   const bestCta = document.getElementById("best-cta");
   bestCta.href = best.url;
   bestCta.textContent = getMallActionLabel(best.mall);
+
+  const maxUnit = Math.max(...rows.map((r) => r.unitPrice), 0.01);
+  priceBars.innerHTML = rows
+    .map((r, idx) => {
+      const pct = Math.max(22, Math.round((r.unitPrice / maxUnit) * 100));
+      const cls = idx === 0 ? "is-best" : idx === 1 ? "is-second" : "";
+      const shortBrand = getShortItemLabel(r.name);
+      const shortShop = getShortShopName(r.shop);
+      return `
+        <div class="bar-item ${cls}" data-bar-idx="${idx}" role="button" tabindex="0" title="${escapeHtml(r.name)} (${escapeHtml(r.shop)})">
+          <span class="bar-label">
+            <span class="mall-dot ${r.mall}"></span>
+            <span class="bar-label-text">${escapeHtml(shortBrand)} · ${escapeHtml(shortShop)}</span>
+          </span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pct}%;"></div>
+          </div>
+          <span class="bar-val">${r.unitPrice.toFixed(2)}円</span>
+        </div>
+      `;
+    })
+    .join("");
 
   resultsTbody.innerHTML = rows
     .map((r, idx) => {
@@ -215,14 +336,14 @@ function renderPreset() {
       const mallLabel = getMallShortLabel(r.mall);
 
       return `
-        <tr class="${isBest ? "is-best" : ""}">
+        <tr class="${isBest ? "is-best" : ""}" data-row-idx="${idx}">
           <th scope="row">
-            ${isBest ? '<span class="best-mark">最安</span>' : ""}
+            ${isBest ? '<span class="lime-pill" style="margin-bottom:0.25rem;">最安 1位</span>' : ""}
             <span class="product-title">${escapeHtml(r.name)}</span>
           </th>
           <td>
             <div class="cell-val">
-              ${escapeHtml(r.shop)}
+              <span class="mall-dot ${r.mall}" style="margin-right:0.35rem;"></span>${escapeHtml(r.shop)}
               <span class="sub-meta">${r.checkedAt}確認</span>
             </div>
           </td>
@@ -230,11 +351,28 @@ function renderPreset() {
           <td class="num"><div class="cell-val">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 還元${r.points}pt</span></div></td>
           <td class="num"><span class="unit-strong">${r.unitPrice.toFixed(2)}円</span></td>
           <td class="num">約¥${monthlyCost.toLocaleString()}</td>
-          <td><a class="ext-link" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
+          <td><a class="row-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
         </tr>
       `;
     })
     .join("");
+
+  priceBars.querySelectorAll(".bar-item").forEach((bar) => {
+    const jump = () => {
+      const row = resultsTbody.querySelector(`tr[data-row-idx="${bar.dataset.barIdx}"]`);
+      if (!row) return;
+      row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      row.classList.add("is-flash");
+      setTimeout(() => row.classList.remove("is-flash"), 900);
+    };
+    bar.addEventListener("click", jump);
+    bar.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        jump();
+      }
+    });
+  });
 }
 
 function setupCustomCalc() {
