@@ -16,7 +16,7 @@ const resultsTbody = document.getElementById("results-tbody");
 
 async function init() {
   try {
-    const res = await fetch("prices.json", { cache: "no-store" });
+    const res = await fetch("prices.json?v=20261207-3", { cache: "no-store" });
     priceData = await res.json();
     document.getElementById("updated-at").textContent = priceData.updatedAt;
     document.getElementById("data-note").textContent = priceData.note;
@@ -66,9 +66,9 @@ function selectTab(selectedBtn) {
 }
 
 function setupSizePills() {
-  sizePills.querySelectorAll(".pill").forEach((pill) => {
+  sizePills.querySelectorAll(".seg-btn").forEach((pill) => {
     pill.addEventListener("click", () => {
-      sizePills.querySelectorAll(".pill").forEach((p) => {
+      sizePills.querySelectorAll(".seg-btn").forEach((p) => {
         p.classList.remove("active");
         p.setAttribute("aria-pressed", "false");
       });
@@ -80,24 +80,24 @@ function setupSizePills() {
   });
 }
 
-function setupRange() {
-  const syncProgress = () => {
-    if (!CSS.supports("accent-color", "auto")) {
-      const min = Number(dailyRange.min);
-      const max = Number(dailyRange.max);
-      const pct = ((Number(dailyRange.value) - min) / (max - min)) * 100;
-      dailyRange.style.setProperty("--progress", `${pct}%`);
-    }
-  };
+function syncRangeProgress() {
+  if (!CSS.supports("accent-color", "auto")) {
+    const min = Number(dailyRange.min);
+    const max = Number(dailyRange.max);
+    const pct = ((Number(dailyRange.value) - min) / (max - min)) * 100;
+    dailyRange.style.setProperty("--progress", `${pct}%`);
+  }
+}
 
+function setupRange() {
   dailyRange.addEventListener("input", () => {
     dailyValue.textContent = dailyRange.value;
-    syncProgress();
+    syncRangeProgress();
     if (currentTab !== "custom") {
       renderPreset();
     }
   });
-  syncProgress();
+  syncRangeProgress();
 }
 
 function applyTab(tab, tabId = "tab-diapers") {
@@ -124,7 +124,22 @@ function applyTab(tab, tabId = "tab-diapers") {
   dailyRange.value = cat.defaultDaily;
   dailyValue.textContent = cat.defaultDaily;
   dailyUnit.textContent = cat.unit;
+  syncRangeProgress();
   renderPreset();
+}
+
+function getMallActionLabel(mall) {
+  if (mall === "rakuten") return "楽天で最新価格を見る";
+  if (mall === "amazon") return "Amazonで最新価格を見る";
+  if (mall === "yahoo") return "Yahoo!で最新価格を見る";
+  return "販売店で最新価格を見る";
+}
+
+function getMallShortLabel(mall) {
+  if (mall === "rakuten") return "楽天で確認";
+  if (mall === "amazon") return "Amazonで確認";
+  if (mall === "yahoo") return "Yahoo!で確認";
+  return "販売店で確認";
 }
 
 function renderPreset() {
@@ -178,33 +193,42 @@ function renderPreset() {
   }
 
   const best = rows[0];
-  document.getElementById("best-unit").textContent = `${best.unitPrice.toFixed(2)}円/${cat.unit}`;
+  const condLabel = cat.sizes
+    ? `いまの最安（${currentSize}サイズ・1日${daily}${cat.unit}）`
+    : `いまの最安（1日${daily}${cat.unit}）`;
+  document.getElementById("best-condition").textContent = condLabel;
+  document.getElementById("best-unit-num").textContent = best.unitPrice.toFixed(2);
+  document.getElementById("best-unit-suffix").textContent = `円/${cat.unit}`;
   document.getElementById("best-monthly").textContent = `約¥${Math.round(best.unitPrice * monthlyQty).toLocaleString()}`;
   document.getElementById("best-yearly").textContent = `約¥${Math.round(best.unitPrice * yearlyQty).toLocaleString()}`;
+  document.getElementById("best-product").textContent = `${best.name} ・ ${best.shop}`;
+
+  const bestCta = document.getElementById("best-cta");
+  bestCta.href = best.url;
+  bestCta.textContent = getMallActionLabel(best.mall);
 
   resultsTbody.innerHTML = rows
     .map((r, idx) => {
       const isBest = idx === 0;
       const monthlyCost = Math.round(r.unitPrice * monthlyQty);
       const daysPerPack = Math.max(1, Math.round(r.count / daily));
-      const mallLabel =
-        r.mall === "rakuten" ? "楽天で確認" :
-        r.mall === "amazon" ? "Amazonで確認" :
-        r.mall === "yahoo" ? "Yahoo!で確認" : "販売店で確認";
+      const mallLabel = getMallShortLabel(r.mall);
 
       return `
         <tr class="${isBest ? "is-best" : ""}">
           <th scope="row">
             ${isBest ? '<span class="best-mark">最安</span>' : ""}
-            ${escapeHtml(r.name)}
+            <span class="product-title">${escapeHtml(r.name)}</span>
           </th>
           <td>
-            ${escapeHtml(r.shop)}
-            <span class="sub-meta">${r.checkedAt}確認</span>
+            <div class="cell-val">
+              ${escapeHtml(r.shop)}
+              <span class="sub-meta">${r.checkedAt}確認</span>
+            </div>
           </td>
-          <td class="num">${r.count.toLocaleString()}${cat.unit}<span class="sub-meta">約${daysPerPack}日分</span></td>
-          <td class="num">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 還元${r.points}pt</span></td>
-          <td class="num"><strong>${r.unitPrice.toFixed(2)}円</strong></td>
+          <td class="num"><div class="cell-val">${r.count.toLocaleString()}${cat.unit}<span class="sub-meta">約${daysPerPack}日分</span></div></td>
+          <td class="num"><div class="cell-val">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 還元${r.points}pt</span></div></td>
+          <td class="num"><span class="unit-strong">${r.unitPrice.toFixed(2)}円</span></td>
           <td class="num">約¥${monthlyCost.toLocaleString()}</td>
           <td><a class="ext-link" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
         </tr>
