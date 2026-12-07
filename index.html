@@ -3,131 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>子育て消耗品 実質単価＆月額コスト計算機 | ねんね不足パパの消耗品メモ</title>
-  <meta name="description" content="おむつ・おしりふき・ソフトパックティッシュの1枚単価と月額・年間コストを自動計算。楽天・Amazon・Yahoo!の実測価格データをもとに最安ラインを比較できます。" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
+  <meta name="text-scale" content="scale" />
+  <title>子育て消耗品 単価・月額コスト比較 | ねんね不足パパの消耗品メモ</title>
+  <meta name="description" content="おむつ・おしりふき・ソフトパックティッシュの1枚単価と月額・年間コストを自動計算。楽天・Amazon・Yahoo!の実測価格データをもとに実質単価を比較できます。" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <div class="brand-row">
-        <span class="badge">実測データ更新: <span id="updated-at">-</span></span>
-        <a class="note-link" href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note「ねんね不足パパの消耗品メモ」</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="masthead-top">
+        <span class="site-name">ねんね不足パパの消耗品メモ</span>
+        <div class="masthead-meta">
+          <span>価格確認日: <time id="updated-at">-</time></span>
+          <a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>
+        </div>
       </div>
-      <h1>子育て消耗品 実質単価＆月額コスト計算機</h1>
-      <p class="subtitle">1日の使用枚数とサイズを選ぶだけで、月間・年間の消費量と「1枚あたりの実質単価（送料・ポイント考慮）」を比較できます。</p>
+      <h1>子育て消耗品 実質単価・月額コスト計算</h1>
+      <p class="lead">1日の使用数とサイズを選ぶと、月間・年間の必要量と「送料込み・ポイント還元後の実質単価」を3モール横断で並べ替えます。</p>
     </div>
   </header>
 
   <main class="container">
-    <nav class="tabs" role="tablist" aria-label="消耗品カテゴリ">
-      <button class="tab-btn active" data-tab="diapers" role="tab" aria-selected="true">おむつ（パンツ）</button>
-      <button class="tab-btn" data-tab="wipes" role="tab" aria-selected="false">おしりふき・手口ふき</button>
-      <button class="tab-btn" data-tab="tissues" role="tab" aria-selected="false">ソフトパックティッシュ</button>
-      <button class="tab-btn" data-tab="custom" role="tab" aria-selected="false">手入力で単価計算</button>
-    </nav>
+    <div class="tabs-shell">
+      <div class="tablist" role="tablist" aria-label="消耗品カテゴリ">
+        <button type="button" class="tab-btn" id="tab-diapers" role="tab" aria-selected="true" data-tab="diapers">おむつ（パンツ）</button>
+        <button type="button" class="tab-btn" id="tab-wipes" role="tab" aria-selected="false" data-tab="wipes">おしりふき・手口ふき</button>
+        <button type="button" class="tab-btn" id="tab-tissues" role="tab" aria-selected="false" data-tab="tissues">ソフトパックティッシュ</button>
+        <button type="button" class="tab-btn" id="tab-custom" role="tab" aria-selected="false" data-tab="custom">手入力で計算</button>
+      </div>
 
-    <!-- プリセット比較＆計算セクション -->
-    <section id="preset-panel" class="card">
-      <div class="controls-grid">
-        <div class="control-group" id="size-group">
-          <label for="size-select">おむつサイズ</label>
-          <div class="size-pills" id="size-pills">
-            <button type="button" class="pill active" data-size="M">M</button>
-            <button type="button" class="pill" data-size="L">L</button>
-            <button type="button" class="pill" data-size="BIG">BIG</button>
+      <section id="panel-preset" role="tabpanel" aria-labelledby="tab-diapers" tabindex="0">
+        <div class="panel-body">
+          <div class="controls-bar">
+            <div class="control-block" id="size-group">
+              <span class="control-label">サイズ</span>
+              <div class="size-pills" id="size-pills" role="group" aria-label="おむつサイズ">
+                <button type="button" class="pill active" data-size="M" aria-pressed="true">M</button>
+                <button type="button" class="pill" data-size="L" aria-pressed="false">L</button>
+                <button type="button" class="pill" data-size="BIG" aria-pressed="false">BIG</button>
+              </div>
+            </div>
+
+            <div class="control-block control-slider">
+              <label class="control-label" for="daily-range">
+                1日の使用数: <strong id="daily-value">6</strong><span id="daily-unit">枚</span>/日
+              </label>
+              <input type="range" id="daily-range" min="1" max="15" value="6" />
+              <div class="range-hints">
+                <span id="monthly-need">月間 約180枚</span>
+                <span id="yearly-need">年間 約2,190枚</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="kpi-strip">
+            <div class="kpi-cell">
+              <dt>最安ライン（実質単価）</dt>
+              <dd id="best-unit">-</dd>
+            </div>
+            <div class="kpi-cell">
+              <dt>月額コスト目安（30日）</dt>
+              <dd id="best-monthly">-</dd>
+            </div>
+            <div class="kpi-cell">
+              <dt>年間コスト目安（365日）</dt>
+              <dd id="best-yearly">-</dd>
+            </div>
+          </dl>
+
+          <p class="data-note" id="data-note"></p>
+
+          <div tabindex="0" role="region" aria-labelledby="results-table-caption" class="table-wrapper">
+            <table class="price-table" id="results-table">
+              <caption id="results-table-caption">実測価格ランキング（実質単価の安い順）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">商品名</th>
+                  <th scope="col">販売店・確認日</th>
+                  <th scope="col" class="num">数量</th>
+                  <th scope="col" class="num">実質価格</th>
+                  <th scope="col" class="num">実質単価</th>
+                  <th scope="col" class="num">月額目安</th>
+                  <th scope="col">リンク</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody"></tbody>
+            </table>
           </div>
         </div>
+      </section>
 
-        <div class="control-group">
-          <label for="daily-range">
-            1日の平均使用数: <strong id="daily-value">6</strong> <span id="daily-unit">枚</span>/日
-          </label>
-          <input type="range" id="daily-range" min="1" max="15" value="6" />
-          <div class="range-hints">
-            <span id="monthly-need">月間 約180枚</span>
-            <span id="yearly-need">年間 約2,190枚</span>
-          </div>
-        </div>
-      </div>
+      <section id="panel-custom" role="tabpanel" aria-labelledby="tab-custom" hidden="until-found">
+        <div class="panel-body">
+          <h2 class="section-heading">手入力で「1枚・1回あたりの実質単価」を計算</h2>
+          <p class="data-note">セール品や店頭価格が本当にお得か、送料込み・還元ポイント差し引きで計算できます。</p>
 
-      <div class="summary-banner" id="summary-banner">
-        <div class="summary-item">
-          <span class="summary-label">現在の最安ライン（実質単価）</span>
-          <strong class="summary-val" id="best-unit">-</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label">あなたの月額目安</span>
-          <strong class="summary-val" id="best-monthly">-</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label">あなたの年間目安</span>
-          <strong class="summary-val" id="best-yearly">-</strong>
-        </div>
-      </div>
+          <form class="custom-grid" onsubmit="return false;">
+            <div class="field">
+              <label for="c-price">本体価格（円・税込）</label>
+              <input type="number" id="c-price" value="2480" min="0" />
+            </div>
+            <div class="field">
+              <label for="c-shipping">送料（円）</label>
+              <input type="number" id="c-shipping" value="0" min="0" />
+            </div>
+            <div class="field">
+              <label for="c-points">還元ポイント・値引き（円）</label>
+              <input type="number" id="c-points" value="0" min="0" />
+            </div>
+            <div class="field">
+              <label for="c-count">合計枚数・回数</label>
+              <input type="number" id="c-count" value="174" min="1" />
+            </div>
+            <div class="field">
+              <label for="c-daily">1日の使用数（月額計算用）</label>
+              <input type="number" id="c-daily" value="6" min="1" />
+            </div>
+          </form>
 
-      <h2 class="section-title">実測価格ランキング（安い順）</h2>
-      <p class="data-note" id="data-note"></p>
-      <div id="results-list" class="results-list"></div>
-    </section>
+          <dl class="kpi-strip">
+            <div class="kpi-cell">
+              <dt>実質支払額</dt>
+              <dd id="c-net">-</dd>
+            </div>
+            <div class="kpi-cell">
+              <dt>1枚（1回）あたり</dt>
+              <dd id="c-unit">-</dd>
+            </div>
+            <div class="kpi-cell">
+              <dt>月額コスト目安（30日）</dt>
+              <dd id="c-monthly">-</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
 
-    <!-- カスタム手入力計算セクション -->
-    <section id="custom-panel" class="card hidden">
-      <h2 class="section-title">手入力で「1枚/1回あたりの実質単価」を計算</h2>
-      <p class="data-note">セール品や近所のドラッグストアの商品が本当にお得か、その場で計算できます。</p>
-      <div class="custom-grid">
-        <div class="field">
-          <label for="c-price">本体価格（円・税込）</label>
-          <input type="number" id="c-price" value="2480" min="0" />
-        </div>
-        <div class="field">
-          <label for="c-shipping">送料（円）</label>
-          <input type="number" id="c-shipping" value="0" min="0" />
-        </div>
-        <div class="field">
-          <label for="c-points">還元ポイント・クーポン値引き（円）</label>
-          <input type="number" id="c-points" value="0" min="0" />
-        </div>
-        <div class="field">
-          <label for="c-count">合計枚数・回数（例：80枚×3袋＝240）</label>
-          <input type="number" id="c-count" value="174" min="1" />
-        </div>
-        <div class="field">
-          <label for="c-daily">1日の使用数（月額計算用）</label>
-          <input type="number" id="c-daily" value="6" min="1" />
-        </div>
-      </div>
-      <div class="summary-banner">
-        <div class="summary-item">
-          <span class="summary-label">実質支払額</span>
-          <strong class="summary-val" id="c-net">-</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label">1枚（1回）あたり</span>
-          <strong class="summary-val" id="c-unit">-</strong>
-        </div>
-        <div class="summary-item">
-          <span class="summary-label">月額コスト目安（30日）</span>
-          <strong class="summary-val" id="c-monthly">-</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- 解説コンテンツ（検索＆審査対応） -->
-    <section class="card info-card">
-      <h2 class="section-title">失敗しない消耗品コストの比べ方</h2>
-      <ul class="tips-list">
-        <li><strong>本体価格ではなく「送料込み・ポイント還元後の実質単価」で比べる：</strong>一見安く見えても送料¥499が乗ると逆転することがよくあります。</li>
-        <li><strong>おむつは「サイズアウト前の残量」を確認してから大容量を買う：</strong>1枚単価が安くてもサイズアウトで余ると損失になります。在庫が半分を切ったら次のセール日に注文するのが安全です。</li>
-        <li><strong>楽天・Amazon・Yahoo!の3社を横並びで見る：</strong>スーパーSALEやDEAL還元時は楽天が最安になりやすく、通常時や限定ケースはAmazonが安い傾向があります。</li>
+    <section class="editorial-section">
+      <h2 class="section-heading">比較の基準と注意点</h2>
+      <ul class="plain-list">
+        <li><strong>送料込み・ポイント差し引き後の実質単価で比べる：</strong>本体価格が安くても送料¥499が加算されると逆転するケースが多くあります。</li>
+        <li><strong>おむつは「在庫半分ルール」でサイズアウトを防ぐ：</strong>1枚単価が最安でもサイズアウトで余ると損失になります。在庫が半分を切ったタイミングで次のセール日に注文するのが安全です。</li>
+        <li><strong>楽天・Amazon・Yahoo!の3社を横並びで確認する：</strong>スーパーSALEやDEAL還元時は楽天、通常時や限定ケースはAmazonが安くなりやすい傾向があります。</li>
       </ul>
     </section>
 
-    <section class="card info-card">
-      <h2 class="section-title">実測比較・使用感メモ記事一覧</h2>
-      <p class="data-note">実際に買って使った消耗品・育児アイテムの詳しい比較メモです。</p>
-      <ul class="tips-list">
+    <section class="editorial-section">
+      <h2 class="section-heading">実測比較・使用感メモ（記事一覧）</h2>
+      <ul class="article-links">
         <li><a href="articles/oshirifuki-cost.html">おしりふき・手口ふきの1枚単価比較（水99.9・あんしんGenki!・SmartAngel）</a></li>
         <li><a href="articles/omutsu-monthly.html">おむつ代の月額計算と「在庫半分ルール」でサイズアウトを防ぐ方法</a></li>
         <li><a href="articles/softpack-tissue.html">ソフトパックティッシュ90パックを実際に使ってわかったコスパ比較</a></li>
@@ -142,16 +165,16 @@
       <div class="footer-grid">
         <div>
           <h3>運営者情報</h3>
-          <p>運営：ねんね不足パパの消耗品メモ（<a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note公式ページ</a>）</p>
-          <p>子育て家庭向けに、実際に買って使った日用品・ベビー消耗品の実測単価とコスト計算ツールを公開しています。</p>
+          <p>ねんね不足パパの消耗品メモ（<a href="https://note.com/nennepapas" target="_blank" rel="noopener noreferrer">note</a>）</p>
+          <p>子育て家庭向けに、実際に購入・使用した日用品・ベビー消耗品の実測単価とコスト計算ツールを公開しています。</p>
         </div>
         <div>
           <h3>免責事項・広告表記</h3>
-          <p>当サイトはアフィリエイトプログラム（Amazonアソシエイト、楽天アフィリエイト、もしもアフィリエイト等）を利用して商品を紹介する場合があります。掲載価格・ポイント還元・在庫状況は確認時点のものであり、最新の販売条件は各販売ページにてご確認ください。</p>
+          <p>当サイトはアフィリエイトプログラム（Amazonアソシエイト、楽天アフィリエイト、もしもアフィリエイト等）を利用して商品を紹介する場合があります。掲載価格・ポイント還元・在庫状況は確認時点のものであり、最新条件は各販売ページでご確認ください。</p>
         </div>
         <div>
           <h3>プライバシーポリシー</h3>
-          <p>当サイトでは入力された数値（使用枚数・価格等）をお使いのブラウザ内のみで計算しており、サーバーへ送信・保存することはありません。第三者配信の広告サービスやリンク先サイトにおけるCookie等の取り扱いは各提供元のポリシーに準じます。</p>
+          <p>入力された数値はブラウザ内のみで計算され、サーバーへ送信・保存されません。リンク先サイトにおけるCookie等の取り扱いは各提供元のポリシーに準じます。</p>
         </div>
       </div>
       <p class="copyright">&copy; 2026 ねんね不足パパの消耗品メモ</p>

@@ -2,9 +2,9 @@ let priceData = null;
 let currentTab = "diapers";
 let currentSize = "M";
 
-const tabButtons = document.querySelectorAll(".tab-btn");
-const presetPanel = document.getElementById("preset-panel");
-const customPanel = document.getElementById("custom-panel");
+const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const presetPanel = document.getElementById("panel-preset");
+const customPanel = document.getElementById("panel-custom");
 const sizeGroup = document.getElementById("size-group");
 const sizePills = document.getElementById("size-pills");
 const dailyRange = document.getElementById("daily-range");
@@ -12,7 +12,7 @@ const dailyValue = document.getElementById("daily-value");
 const dailyUnit = document.getElementById("daily-unit");
 const monthlyNeed = document.getElementById("monthly-need");
 const yearlyNeed = document.getElementById("yearly-need");
-const resultsList = document.getElementById("results-list");
+const resultsTbody = document.getElementById("results-tbody");
 
 async function init() {
   try {
@@ -26,30 +26,54 @@ async function init() {
     setupCustomCalc();
     applyTab("diapers");
   } catch (err) {
-    resultsList.innerHTML = "<p>価格データの読み込みに失敗しました。</p>";
+    resultsTbody.innerHTML = '<tr><td colspan="7">価格データの読み込みに失敗しました。</td></tr>';
     console.error(err);
   }
 }
 
 function setupTabs() {
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      applyTab(btn.dataset.tab);
+  tabButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabButtons.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        tabButtons[nextIdx].focus();
+        selectTab(tabButtons[nextIdx]);
+      }
     });
   });
+
+  [presetPanel, customPanel].forEach((panel) => {
+    panel.addEventListener("beforematch", () => {
+      const targetTab = panel === customPanel ? "custom" : currentTab === "custom" ? "diapers" : currentTab;
+      const btn = tabButtons.find((b) => b.dataset.tab === targetTab);
+      if (btn) selectTab(btn);
+    });
+  });
+}
+
+function selectTab(selectedBtn) {
+  tabButtons.forEach((b) => {
+    b.setAttribute("aria-selected", b === selectedBtn ? "true" : "false");
+  });
+  selectedBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+  applyTab(selectedBtn.dataset.tab, selectedBtn.id);
 }
 
 function setupSizePills() {
   sizePills.querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
-      sizePills.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      sizePills.querySelectorAll(".pill").forEach((p) => {
+        p.classList.remove("active");
+        p.setAttribute("aria-pressed", "false");
+      });
       pill.classList.add("active");
+      pill.setAttribute("aria-pressed", "true");
       currentSize = pill.dataset.size;
       renderPreset();
     });
@@ -57,25 +81,41 @@ function setupSizePills() {
 }
 
 function setupRange() {
+  const syncProgress = () => {
+    if (!CSS.supports("accent-color", "auto")) {
+      const min = Number(dailyRange.min);
+      const max = Number(dailyRange.max);
+      const pct = ((Number(dailyRange.value) - min) / (max - min)) * 100;
+      dailyRange.style.setProperty("--progress", `${pct}%`);
+    }
+  };
+
   dailyRange.addEventListener("input", () => {
     dailyValue.textContent = dailyRange.value;
+    syncProgress();
     if (currentTab !== "custom") {
       renderPreset();
     }
   });
+  syncProgress();
 }
 
-function applyTab(tab) {
+function applyTab(tab, tabId = "tab-diapers") {
   currentTab = tab;
   if (tab === "custom") {
-    presetPanel.classList.add("hidden");
-    customPanel.classList.remove("hidden");
+    presetPanel.hidden = "until-found";
+    presetPanel.removeAttribute("tabindex");
+    customPanel.hidden = false;
+    customPanel.setAttribute("tabindex", "0");
     updateCustomCalc();
     return;
   }
 
-  presetPanel.classList.remove("hidden");
-  customPanel.classList.add("hidden");
+  customPanel.hidden = "until-found";
+  customPanel.removeAttribute("tabindex");
+  presetPanel.hidden = false;
+  presetPanel.setAttribute("tabindex", "0");
+  presetPanel.setAttribute("aria-labelledby", tabId);
 
   const cat = priceData.categories[tab];
   sizeGroup.style.display = cat.sizes ? "block" : "none";
@@ -133,16 +173,16 @@ function renderPreset() {
   rows.sort((a, b) => a.unitPrice - b.unitPrice);
 
   if (rows.length === 0) {
-    resultsList.innerHTML = "<p>該当するデータがありません。</p>";
+    resultsTbody.innerHTML = '<tr><td colspan="7">該当するデータがありません。</td></tr>';
     return;
   }
 
   const best = rows[0];
-  document.getElementById("best-unit").textContent = `${best.unitPrice.toFixed(2)}円 / ${cat.unit}`;
-  document.getElementById("best-monthly").textContent = `約${Math.round(best.unitPrice * monthlyQty).toLocaleString()}円`;
-  document.getElementById("best-yearly").textContent = `約${Math.round(best.unitPrice * yearlyQty).toLocaleString()}円`;
+  document.getElementById("best-unit").textContent = `${best.unitPrice.toFixed(2)}円/${cat.unit}`;
+  document.getElementById("best-monthly").textContent = `約¥${Math.round(best.unitPrice * monthlyQty).toLocaleString()}`;
+  document.getElementById("best-yearly").textContent = `約¥${Math.round(best.unitPrice * yearlyQty).toLocaleString()}`;
 
-  resultsList.innerHTML = rows
+  resultsTbody.innerHTML = rows
     .map((r, idx) => {
       const isBest = idx === 0;
       const monthlyCost = Math.round(r.unitPrice * monthlyQty);
@@ -150,28 +190,24 @@ function renderPreset() {
       const mallLabel =
         r.mall === "rakuten" ? "楽天で確認" :
         r.mall === "amazon" ? "Amazonで確認" :
-        r.mall === "yahoo" ? "Yahoo!で確認" : "ショップで確認";
+        r.mall === "yahoo" ? "Yahoo!で確認" : "販売店で確認";
 
       return `
-        <article class="result-row ${isBest ? "is-best" : ""}">
-          <div class="result-main">
-            <div>
-              <span class="rank-badge">${isBest ? "最安 1位" : `${idx + 1}位`}</span>
-              <span class="product-name">${escapeHtml(r.name)}</span>
-            </div>
-            <div class="shop-meta">
-              ${escapeHtml(r.shop)} ｜ ${r.count.toLocaleString()}${cat.unit}（約${daysPerPack}日分）<br />
-              価格 ¥${r.price.toLocaleString()} / 送料 ¥${r.shipping.toLocaleString()} / 還元 ${r.points.toLocaleString()}pt → 実質 <strong>¥${r.netPrice.toLocaleString()}</strong>（${r.checkedAt}確認）
-            </div>
-          </div>
-          <div class="result-metrics">
-            <div class="unit-price">${r.unitPrice.toFixed(2)}円<span style="font-size:0.8rem;font-weight:500;">/${cat.unit}</span></div>
-            <div class="monthly-est">月額目安: 約¥${monthlyCost.toLocaleString()}</div>
-          </div>
-          <div>
-            <a class="shop-btn ${r.mall}" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a>
-          </div>
-        </article>
+        <tr class="${isBest ? "is-best" : ""}">
+          <th scope="row">
+            ${isBest ? '<span class="best-mark">最安</span>' : ""}
+            ${escapeHtml(r.name)}
+          </th>
+          <td>
+            ${escapeHtml(r.shop)}
+            <span class="sub-meta">${r.checkedAt}確認</span>
+          </td>
+          <td class="num">${r.count.toLocaleString()}${cat.unit}<span class="sub-meta">約${daysPerPack}日分</span></td>
+          <td class="num">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 還元${r.points}pt</span></td>
+          <td class="num"><strong>${r.unitPrice.toFixed(2)}円</strong></td>
+          <td class="num">約¥${monthlyCost.toLocaleString()}</td>
+          <td><a class="ext-link" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
+        </tr>
       `;
     })
     .join("");
