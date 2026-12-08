@@ -9,7 +9,7 @@
         { "date": "11/25", "unitPrice": 16.39, "note": "Genki! 3個(150枚) アイリス公式" },
         { "date": "12/03", "unitPrice": 15.79, "note": "Genki! 大容量(300枚) 楽天（最安）" },
         { "date": "12/07", "unitPrice": 15.79, "note": "Genki! 大容量 楽天（AmazonはDEAL終了前21.38）" },
-        { "date": "12/08", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安（Amazonマミーポコ値上がり）" }
+        { "date": "12/08", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安（Amazonマミーポコ3,945円維持）" }
       ]
     },
     "diapers-L": {
@@ -20,7 +20,7 @@
         { "date": "11/27", "unitPrice": 25.71, "note": "Genki! 大容量 Yahoo!" },
         { "date": "12/03", "unitPrice": 18.80, "note": "Genki! 大容量(252枚) 楽天（最安）" },
         { "date": "12/07", "unitPrice": 18.80, "note": "Genki! 大容量 最安継続" },
-        { "date": "12/08", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安（Amazon L値上がり）" }
+        { "date": "12/08", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安（Amazonマミーポコ4,990円・Genki3,717円へ微減）" }
       ]
     },
     "diapers-BIG": {
@@ -30,7 +30,7 @@
         { "date": "11/25", "unitPrice": 22.76, "note": "Genki! 3個(108枚) アイリス公式" },
         { "date": "12/03", "unitPrice": 21.93, "note": "Genki! 大容量(216枚) 楽天（最安）" },
         { "date": "12/07", "unitPrice": 21.93, "note": "Genki! 大容量 最安継続" },
-        { "date": "12/08", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続" }
+        { "date": "12/08", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,990円へ値上がり）" }
       ]
     },
     "wipes": {
@@ -40,7 +40,7 @@
         { "date": "11/22", "unitPrice": 1.28, "note": "水99.9 20個 楽天セール" },
         { "date": "12/01", "unitPrice": 0.99, "note": "あんしんGenki! Yahoo!" },
         { "date": "12/04", "unitPrice": 1.36, "note": "水99.9 楽天（最安はYahoo!継続）" },
-        { "date": "12/08", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込（過去最安）" }
+        { "date": "12/08", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込（過去最安／Amazon2,980円へ上昇）" }
       ]
     },
     "tissues": {
@@ -49,7 +49,7 @@
       "series": [
         { "date": "12/02", "unitPrice": 0.158, "note": "スマートエール90個 楽天（最安）" },
         { "date": "12/07", "unitPrice": 0.158, "note": "スマートエール90個 最安継続" },
-        { "date": "12/08", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続" }
+        { "date": "12/08", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（Amazonハロー100個5,440円へ上昇）" }
       ]
     },
     "daily": {
@@ -59,7 +59,7 @@
         { "date": "11/24", "unitPrice": 15.34, "note": "エルバビーバ シャンプー 楽天24" },
         { "date": "11/27", "unitPrice": 11.06, "note": "ボディウォッシュ Amazon" },
         { "date": "12/04", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco（過去最安）" },
-        { "date": "12/08", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco 最安継続" }
+        { "date": "12/08", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（ボディウォッシュ楽天1,999円へ値下げ）" }
       ]
     }
   }
