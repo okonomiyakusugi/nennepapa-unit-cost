@@ -161,21 +161,27 @@ function renderArticles() {
   const rest = featured ? filtered.filter((a) => a.id !== featured.id) : filtered;
 
   if (featured) {
+    const featuredThumb = featured.image
+      ? `<a class="featured-thumb" href="${featured.url}"><img src="${featured.image}" alt="${escapeHtml(featured.imageAlt || featured.title)}" width="1200" height="675" fetchpriority="high" decoding="async" /></a>`
+      : "";
     featuredSlot.innerHTML = `
-      <article class="featured-card">
-        <div class="card-badges-row">
-          <span class="lime-pill">注目研究</span>
-          <span class="source-badge">${escapeHtml(featured.sourceBadge)}</span>
-          <span class="source-badge">${escapeHtml(featured.categoryLabel)}</span>
-        </div>
-        <h2 class="featured-title"><a href="${featured.url}">${escapeHtml(featured.title)}</a></h2>
-        <p class="post-summary">${escapeHtml(featured.summary)}</p>
-        <div class="tag-row">
-          ${featured.tags.map((t) => `<button type="button" class="tag-chip ${t === activeTag ? "active" : ""}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
-        </div>
-        <div class="post-meta-line" style="margin-top:0.25rem;">
-          <span>${featured.date} · 約${featured.readMinutes}分</span>
-          <a class="obsidian-cta" href="${featured.url}">記事を読む →</a>
+      <article class="featured-card${featured.image ? " has-thumb" : ""}">
+        ${featuredThumb}
+        <div class="featured-body">
+          <div class="card-badges-row">
+            <span class="lime-pill">注目研究</span>
+            <span class="source-badge">${escapeHtml(featured.sourceBadge)}</span>
+            <span class="source-badge">${escapeHtml(featured.categoryLabel)}</span>
+          </div>
+          <h2 class="featured-title"><a href="${featured.url}">${escapeHtml(featured.title)}</a></h2>
+          <p class="post-summary">${escapeHtml(featured.summary)}</p>
+          <div class="tag-row">
+            ${featured.tags.map((t) => `<button type="button" class="tag-chip ${t === activeTag ? "active" : ""}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+          </div>
+          <div class="post-meta-line" style="margin-top:0.25rem;">
+            <span>${featured.date} · 約${featured.readMinutes}分</span>
+            <a class="obsidian-cta" href="${featured.url}">記事を読む →</a>
+          </div>
         </div>
       </article>
     `;
@@ -184,9 +190,14 @@ function renderArticles() {
   }
 
   feedEl.innerHTML = rest
-    .map((art) => `
+    .map((art) => {
+      const cardThumb = art.image
+        ? `<a class="card-thumb" href="${art.url}"><img src="${art.image}" alt="${escapeHtml(art.imageAlt || art.title)}" width="1200" height="675" loading="lazy" decoding="async" /></a>`
+        : "";
+      return `
       <article class="post-card">
         <div class="post-card-top">
+          ${cardThumb}
           <div class="card-badges-row">
             <span class="source-badge">${escapeHtml(art.categoryLabel)}</span>
             <span class="source-badge">${escapeHtml(art.sourceBadge)}</span>
@@ -204,7 +215,8 @@ function renderArticles() {
           </div>
         </div>
       </article>
-    `)
+    `;
+    })
     .join("");
 
   [featuredSlot, feedEl].forEach((container) => {

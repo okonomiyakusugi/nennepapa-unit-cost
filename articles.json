@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-fluoride-2023",
+      "title": "子どものフッ素歯磨きは何ppm・どのくらい？4学会合同提言（2023年改訂）をかみ砕く",
+      "url": "articles/research-fluoride-2023.html",
+      "category": "health",
+      "categoryLabel": "健康・離乳食",
+      "tags": ["最新研究", "歯磨き・虫歯予防", "フッ素", "ガイドライン"],
+      "date": "2026-12-08",
+      "readMinutes": 4,
+      "sourceBadge": "4学会合同提言 2023",
+      "featured": true,
+      "image": "assets/eyecatch-fluoride-2023.webp",
+      "imageAlt": "子ども用歯ブラシと米粒程度の歯磨き剤のイメージイラスト",
+      "summary": "2023年に日本の歯科関連4学会が合同で改訂したフッ化物配合歯磨剤の基準を整理。歯が生えてから2歳は1000ppm・米粒程度（1〜2mm）、3〜5歳は1000ppm・グリーンピース程度（約5mm）など、濃度・量・うがいの新ルールをわかりやすくまとめます。"
+    },
+    {
       "id": "research-screen-time",
       "title": "1歳児のスクリーンタイムと発達の関係：東北大学7,097組のJAMA Pediatrics研究をかみ砕く",
       "url": "articles/research-screen-time.html",
@@ -19,7 +34,9 @@
       "date": "2026-12-07",
       "readMinutes": 4,
       "sourceBadge": "JAMA Pediatrics 2023",
-      "featured": true,
+      "featured": false,
+      "image": "assets/eyecatch-screen-time.webp",
+      "imageAlt": "親子で絵本を開き語り合うシーンと伏せたタブレットのイラスト",
       "summary": "東北大学ら7,097組の追跡データで、1歳時の視聴時間と2歳・4歳時の「コミュニケーション」「問題解決」の遅れに関連。一方、運動面には明確な差が出なかった点やWHO指針との折り合いの付け方を整理します。"
     },
     {
@@ -33,6 +50,8 @@
       "readMinutes": 5,
       "sourceBadge": "Lancet PETIT研究",
       "featured": false,
+      "image": "assets/eyecatch-allergy-petit.webp",
+      "imageAlt": "ベビー用スプーンと固ゆで卵・保湿クリーム・肌バリアのイラスト",
       "summary": "国立成育医療研究センターなどのPETIT研究が覆した「離乳食を遅らせるほど安全」という昔の常識。湿疹を治してから医師の指導で微量から始める「経皮感作」対策の考え方を解説します。"
     },
     {
@@ -46,6 +65,8 @@
       "readMinutes": 5,
       "sourceBadge": "AAP指針・小児睡眠研究",
       "featured": false,
+      "image": "assets/eyecatch-sleep-circadian.webp",
+      "imageAlt": "何も置かない安全なベビーベッドと昼夜の太陽・月のリズム弧のイラスト",
       "summary": "生後0〜3か月の多相睡眠から、3〜6か月でメラトニン分泌と概日リズムが育つメカニズム、20〜30分の就寝ルーティン効果、SIDSを防ぐAAPの安全な寝床ルールをまとめます。"
     },
     {
@@ -59,6 +80,8 @@
       "readMinutes": 4,
       "sourceBadge": "発達心理学",
       "featured": false,
+      "image": "assets/eyecatch-attachment-crying.webp",
+      "imageAlt": "赤ちゃんをやさしく抱っこする腕と安心の波紋のイラスト",
       "summary": "ボウルビィとエインズワースの「感受性」から、近年の段階的消去法・コルチゾール研究（Wolkeら）まで。瞬間的な対応だけでなく「普段の全体的な応答」と親の睡眠確保がなぜ大切かを整理しました。"
     },
     {
@@ -72,6 +95,8 @@
       "readMinutes": 3,
       "sourceBadge": "実測データ",
       "featured": false,
+      "image": "assets/eyecatch-omutsu-monthly.webp",
+      "imageAlt": "たたんだおむつとカレンダー・在庫半分ゲージのイラスト",
       "summary": "「1日の平均枚数×30日」で必要数を逆算し、在庫が半分を切ったら次のセールで頼むことでサイズアウト損失を防ぐ手順と実測単価をまとめています。"
     },
     {
@@ -85,6 +110,8 @@
       "readMinutes": 3,
       "sourceBadge": "実測データ",
       "featured": false,
+      "image": "assets/eyecatch-oshirifuki-cost.webp",
+      "imageAlt": "おしりふきパックとピュアな水滴のイラスト",
       "summary": "1枚1円前後のコスパラインと、20個入り箱の保管スペースの折り合い。西松屋店頭品とネット通販の価格比較を記録しています。"
     },
     {
@@ -98,6 +125,8 @@
       "readMinutes": 2,
       "sourceBadge": "実使用メモ",
       "featured": false,
+      "image": "assets/eyecatch-softpack-tissue.webp",
+      "imageAlt": "重ねた箱なしソフトパックティッシュのイラスト",
       "summary": "箱なし90パック（27,000枚）の実際の減り方、空き箱をたたむ手間が消える快適さ、1枚0.159円〜0.172円の少量・大容量比較です。"
     },
     {
@@ -111,6 +140,8 @@
       "readMinutes": 3,
       "sourceBadge": "実測データ",
       "featured": false,
+      "image": "assets/eyecatch-baby-soap-oil.webp",
+      "imageAlt": "ベビーソープ・ベビーオイルと泡・タオルのイラスト",
       "summary": "同じ235mlでも楽天24（¥3,630）とセール時のRocco（¥2,179）で1,400円以上差が出た記録と、ワンオペ風呂での使い心地をまとめています。"
     },
     {
@@ -124,6 +155,8 @@
       "readMinutes": 3,
       "sourceBadge": "実使用メモ",
       "featured": false,
+      "image": "assets/eyecatch-hipseat-review.webp",
+      "imageAlt": "腰ベルト付きヒップシートとお出かけ用スニーカーのイラスト",
       "summary": "腰と腕の負担軽減の実感、マジックテープ音などの注意点、そして全モール定価横並びだからこそポイント還元・クーポンで差をつける買い方を整理しました。"
     }
   ]
