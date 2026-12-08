@@ -1,5 +1,6 @@
 let priceData = null;
 let historyData = null;
+let affiliateData = null;
 let currentTab = "diapers";
 let currentSize = "M";
 
@@ -22,12 +23,17 @@ const sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
 async function init() {
   try {
-    const [pRes, hRes] = await Promise.all([
-      fetch("../prices.json?v=20261207-5", { cache: "no-store" }),
-      fetch("../history.json?v=20261207-5", { cache: "no-store" })
+    const cacheBust = Date.now();
+    const [pRes, hRes, aRes] = await Promise.all([
+      fetch(`../prices.json?t=${cacheBust}`, { cache: "no-store" }),
+      fetch(`../history.json?t=${cacheBust}`, { cache: "no-store" }),
+      fetch(`../affiliate.json?t=${cacheBust}`, { cache: "no-store" }).catch(() => null)
     ]);
     priceData = await pRes.json();
     historyData = await hRes.json();
+    if (aRes && aRes.ok) {
+      affiliateData = await aRes.json().catch(() => null);
+    }
 
     document.getElementById("updated-at").textContent = priceData.updatedAt;
     document.getElementById("data-note").textContent = priceData.note;
@@ -203,6 +209,17 @@ function applyTab(tab, tabId = "tab-diapers") {
   dailyUnit.textContent = cat.unit;
   syncRangeProgress();
   renderPreset();
+}
+
+function isAffiliateEnabled(mall) {
+  const cfg = affiliateData && affiliateData.malls && affiliateData.malls[mall];
+  return Boolean(cfg && cfg.enabled && cfg.a_id);
+}
+
+function buildOutboundUrl(url, mall) {
+  if (!isAffiliateEnabled(mall)) return url;
+  const cfg = affiliateData.malls[mall];
+  return `https://af.moshimo.com/af/c/click?a_id=${encodeURIComponent(cfg.a_id)}&p_id=${encodeURIComponent(cfg.p_id)}&pc_id=${encodeURIComponent(cfg.pc_id)}&pl_id=${encodeURIComponent(cfg.pl_id)}&url=${encodeURIComponent(url)}`;
 }
 
 function getMallActionLabel(mall) {
@@ -397,7 +414,8 @@ function renderPreset() {
   }
 
   const bestCta = document.getElementById("best-cta");
-  bestCta.href = best.url;
+  bestCta.href = buildOutboundUrl(best.url, best.mall);
+  bestCta.rel = isAffiliateEnabled(best.mall) ? "sponsored noopener noreferrer" : "noopener noreferrer nofollow";
   bestCta.textContent = getMallActionLabel(best.mall);
 
   renderHistoryPanel(best.unitPrice);
@@ -430,6 +448,8 @@ function renderPreset() {
       const monthlyCost = Math.round(r.unitPrice * monthlyQty);
       const daysPerPack = Math.max(1, Math.round(r.count / daily));
       const mallLabel = getMallShortLabel(r.mall);
+      const outUrl = buildOutboundUrl(r.url, r.mall);
+      const outRel = isAffiliateEnabled(r.mall) ? "sponsored noopener noreferrer" : "noopener noreferrer nofollow";
 
       return `
         <tr class="${isBest ? "is-best" : ""}" data-row-idx="${idx}">
@@ -447,7 +467,7 @@ function renderPreset() {
           <td class="num"><div class="cell-val">¥${r.netPrice.toLocaleString()}<span class="sub-meta">本体¥${r.price.toLocaleString()} / 送料¥${r.shipping.toLocaleString()} / 還元${r.points}pt</span></div></td>
           <td class="num"><span class="unit-strong">${r.unitPrice.toFixed(2)}円</span></td>
           <td class="num">約¥${monthlyCost.toLocaleString()}</td>
-          <td><a class="row-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer nofollow">${mallLabel}</a></td>
+          <td><a class="row-link-btn" href="${outUrl}" target="_blank" rel="${outRel}">${mallLabel}</a></td>
         </tr>
       `;
     })

@@ -18,9 +18,10 @@ async function initBlog() {
     activeCategory = params.get("cat") || "all";
     activeTag = params.get("tag") || "";
 
+    const cacheBust = Date.now();
     const [articlesRes, pricesRes] = await Promise.all([
-      fetch("articles.json?v=20261207-5", { cache: "no-store" }),
-      fetch("prices.json?v=20261207-5", { cache: "no-store" })
+      fetch(`articles.json?t=${cacheBust}`, { cache: "no-store" }),
+      fetch(`prices.json?t=${cacheBust}`, { cache: "no-store" })
     ]);
 
     blogData = await articlesRes.json();

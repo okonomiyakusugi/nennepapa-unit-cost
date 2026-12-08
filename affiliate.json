@@ -1,0 +1,9 @@
+{
+  "provider": "moshimo",
+  "updatedAt": "2026-12-08",
+  "malls": {
+    "rakuten": { "enabled": false, "a_id": "", "p_id": "54", "pc_id": "54", "pl_id": "616" },
+    "amazon":  { "enabled": false, "a_id": "", "p_id": "170", "pc_id": "185", "pl_id": "4062" },
+    "yahoo":   { "enabled": false, "a_id": "", "p_id": "1225", "pc_id": "1925", "pl_id": "18502" }
+  }
+}
