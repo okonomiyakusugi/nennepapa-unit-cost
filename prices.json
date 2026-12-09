@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "note": "価格は各ECサイトの実測確認値（送料・ポイント還元考慮後の実質目安を含む）。セールや在庫状況により変動します。",
   "categories": {
     "diapers": {
@@ -18,21 +18,21 @@
             "M": {
               "count": 150,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
               ]
             },
             "L": {
               "count": 126,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
-                { "shop": "Yahoo!ショッピング（アイリスプラザ）", "mall": "yahoo", "price": 3580, "shipping": 0, "points": 130, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" },
-                { "shop": "Amazon（3個126枚目安）", "mall": "amazon", "price": 3717, "shipping": 0, "points": 37, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" }
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
+                { "shop": "Yahoo!ショッピング（アイリスプラザ）", "mall": "yahoo", "price": 3580, "shipping": 0, "points": 130, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" },
+                { "shop": "Amazon（3個126枚目安）", "mall": "amazon", "price": 3717, "shipping": 0, "points": 37, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L" }
               ]
             },
             "BIG": {
               "count": 108,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
+                { "shop": "楽天市場（アイリスオーヤマ公式）", "mall": "rakuten", "price": 2480, "shipping": 0, "points": 22, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
               ]
             }
           }
@@ -45,21 +45,21 @@
             "M": {
               "count": 300,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
-                { "shop": "Amazon", "mall": "amazon", "price": 6980, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+M+300%E6%9E%9A" }
+                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
+                { "shop": "Amazon", "mall": "amazon", "price": 6980, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+M+300%E6%9E%9A" }
               ]
             },
             "L": {
               "count": 252,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
-                { "shop": "Yahoo!ショッピング（LOHACO）", "mall": "yahoo", "price": 6480, "shipping": 0, "points": 237, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L+252%E6%9E%9A" }
+                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" },
+                { "shop": "Yahoo!ショッピング（LOHACO）", "mall": "yahoo", "price": 6480, "shipping": 0, "points": 237, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%B2%E3%83%B3%E3%82%AD+%E3%83%91%E3%83%B3%E3%83%84+L+252%E6%9E%9A" }
               ]
             },
             "BIG": {
               "count": 216,
               "offers": [
-                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
+                { "shop": "楽天市場（アイリスオーヤマ公式・大容量）", "mall": "rakuten", "price": 4780, "shipping": 0, "points": 43, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/irisplaza-r/1925663/" }
               ]
             }
           }
@@ -72,25 +72,25 @@
             "M": {
               "count": 222,
               "offers": [
-                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
-                { "shop": "Amazon（限定144枚ケース）", "mall": "amazon", "price": 3945, "shipping": 0, "points": 39, "customCount": 144, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M" },
-                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M+3%E5%80%8B" }
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定144枚ケース）", "mall": "amazon", "price": 4130, "shipping": 0, "points": 41, "customCount": 144, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M" },
+                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+M+3%E5%80%8B" }
               ]
             },
             "L": {
               "count": 186,
               "offers": [
-                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
-                { "shop": "Amazon（限定160枚ケース）", "mall": "amazon", "price": 4990, "shipping": 0, "points": 50, "customCount": 160, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+L" },
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定160枚ケース）", "mall": "amazon", "price": 5190, "shipping": 0, "points": 52, "customCount": 160, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+L" },
                 { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+L+3%E5%80%8B" }
               ]
             },
             "BIG": {
               "count": 162,
               "offers": [
-                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
-                { "shop": "Amazon（限定136枚ケース）", "mall": "amazon", "price": 4990, "shipping": 0, "points": 50, "customCount": 136, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG" },
-                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG+3%E5%80%8B" }
+                { "shop": "楽天市場（楽天24 ベビー館・DEAL10%）", "mall": "rakuten", "price": 5385, "shipping": 0, "points": 489, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/netbaby/405333/" },
+                { "shop": "Amazon（限定136枚ケース）", "mall": "amazon", "price": 5190, "shipping": 0, "points": 52, "customCount": 136, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG" },
+                { "shop": "Yahoo!ショッピング（ウエルシア）", "mall": "yahoo", "price": 5544, "shipping": 0, "points": 203, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%83%9E%E3%83%9F%E3%83%BC%E3%83%9D%E3%82%B3+%E3%83%91%E3%83%B3%E3%83%84+BIG+3%E5%80%8B" }
               ]
             }
           }
@@ -109,9 +109,9 @@
           "name": "あんしんGenki! 手口ふき 80枚×30個（2,400枚）",
           "count": 2400,
           "offers": [
-            { "shop": "Yahoo!ショッピング（暮らし健康ネット館等）", "mall": "yahoo", "price": 2380, "shipping": 0, "points": 86, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
-            { "shop": "Amazon", "mall": "amazon", "price": 2980, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
-            { "shop": "楽天市場（ゆにでのこづち）", "mall": "rakuten", "price": 2780, "shipping": 0, "points": 25, "checkedAt": "2026-12-08", "url": "https://search.rakuten.co.jp/search/mall/%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D/" }
+            { "shop": "Yahoo!ショッピング（暮らし健康ネット館等）", "mall": "yahoo", "price": 2380, "shipping": 0, "points": 86, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
+            { "shop": "Amazon", "mall": "amazon", "price": 2980, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D" },
+            { "shop": "楽天市場（ゆにでのこづち）", "mall": "rakuten", "price": 2780, "shipping": 0, "points": 25, "checkedAt": "2026-12-09", "url": "https://search.rakuten.co.jp/search/mall/%E3%81%82%E3%82%93%E3%81%97%E3%82%93Genki+%E6%89%8B%E5%8F%A3%E3%81%B5%E3%81%8D/" }
           ]
         },
         {
@@ -119,7 +119,7 @@
           "name": "レック 水99.9 おしりふき 80枚×20個（1,600枚）",
           "count": 1600,
           "offers": [
-            { "shop": "楽天市場（レックダイレクト）", "mall": "rakuten", "price": 2280, "shipping": 0, "points": 100, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/lecdirect/e163_999fun20p/" }
+            { "shop": "楽天市場（レックダイレクト）", "mall": "rakuten", "price": 2280, "shipping": 0, "points": 100, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/lecdirect/e163_999fun20p/" }
           ]
         }
       ]
@@ -136,7 +136,7 @@
           "name": "スマートエール ソフトパックティッシュ 150組×90パック（27,000枚）",
           "count": 27000,
           "offers": [
-            { "shop": "楽天市場（快適ホームライフ）", "mall": "rakuten", "price": 4301, "shipping": 0, "points": 39, "checkedAt": "2026-12-08", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB+90%E3%83%91%E3%83%83%E3%82%AF/" }
+            { "shop": "楽天市場（快適ホームライフ）", "mall": "rakuten", "price": 4301, "shipping": 0, "points": 39, "checkedAt": "2026-12-09", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB+90%E3%83%91%E3%83%83%E3%82%AF/" }
           ]
         },
         {
@@ -152,7 +152,7 @@
           "name": "ハロー ソフトパックティッシュ 150組×100個（30,000枚）",
           "count": 30000,
           "offers": [
-            { "shop": "Amazon", "mall": "amazon", "price": 5440, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%83%8F%E3%83%AD%E3%83%BC+%E3%82%BD%E3%83%95%E3%83%88%E3%83%91%E3%83%83%E3%82%AF%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5" }
+            { "shop": "Amazon", "mall": "amazon", "price": 5440, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%83%8F%E3%83%AD%E3%83%BC+%E3%82%BD%E3%83%95%E3%83%88%E3%83%91%E3%83%83%E3%82%AF%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5" }
           ]
         }
       ]
@@ -169,10 +169,10 @@
           "name": "エルバビーバ ベビーシャンプー 235ml",
           "count": 235,
           "offers": [
-            { "shop": "Yahoo!ショッピング（Rocco Yahoo!店）", "mall": "yahoo", "price": 1680, "shipping": 499, "points": 61, "checkedAt": "2026-12-08", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
-            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 1680, "shipping": 499, "points": 15, "checkedAt": "2026-12-08", "url": "https://item.rakuten.co.jp/rocco-shop/ks2712/?variantId=ks2712" },
-            { "shop": "Amazon", "mall": "amazon", "price": 2574, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
-            { "shop": "楽天市場（楽天24 ベビー館）", "mall": "rakuten", "price": 2860, "shipping": 770, "points": 26, "checkedAt": "2026-12-08", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC/" }
+            { "shop": "Yahoo!ショッピング（Rocco Yahoo!店）", "mall": "yahoo", "price": 1680, "shipping": 499, "points": 61, "checkedAt": "2026-12-09", "url": "https://shopping.yahoo.co.jp/search?p=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 1680, "shipping": 499, "points": 15, "checkedAt": "2026-12-09", "url": "https://item.rakuten.co.jp/rocco-shop/ks2712/?variantId=ks2712" },
+            { "shop": "Amazon", "mall": "amazon", "price": 2574, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC" },
+            { "shop": "楽天市場（楽天24 ベビー館）", "mall": "rakuten", "price": 2860, "shipping": 770, "points": 26, "checkedAt": "2026-12-09", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BC/" }
           ]
         },
         {
@@ -180,8 +180,8 @@
           "name": "エルバビーバ ベビーボディウォッシュ 235ml",
           "count": 235,
           "offers": [
-            { "shop": "Amazon", "mall": "amazon", "price": 2600, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5" },
-            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 1999, "shipping": 499, "points": 18, "checkedAt": "2026-12-08", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5/" }
+            { "shop": "Amazon", "mall": "amazon", "price": 2600, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5" },
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 1999, "shipping": 499, "points": 18, "checkedAt": "2026-12-09", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5/" }
           ]
         },
         {
@@ -189,8 +189,8 @@
           "name": "エルバビーバ ベビーオイル 120ml",
           "count": 120,
           "offers": [
-            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 2190, "shipping": 499, "points": 19, "checkedAt": "2026-12-08", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB/" },
-            { "shop": "Amazon", "mall": "amazon", "price": 2920, "shipping": 0, "points": 0, "checkedAt": "2026-12-08", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB" }
+            { "shop": "楽天市場（Rocco）", "mall": "rakuten", "price": 2190, "shipping": 499, "points": 19, "checkedAt": "2026-12-09", "url": "https://search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB/" },
+            { "shop": "Amazon", "mall": "amazon", "price": 2920, "shipping": 0, "points": 0, "checkedAt": "2026-12-09", "url": "https://www.amazon.co.jp/s?k=%E3%82%A8%E3%83%AB%E3%83%90%E3%83%93%E3%83%BC%E3%83%90+%E3%83%99%E3%83%93%E3%83%BC%E3%82%AA%E3%82%A4%E3%83%AB" }
           ]
         }
       ]
