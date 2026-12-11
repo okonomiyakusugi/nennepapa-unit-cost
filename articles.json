@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-11",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-shared-reading",
+      "title": "絵本の読み聞かせはいつから・どう読む？AAP 2024年改訂指針とメタ分析をかみ砕く",
+      "url": "articles/research-shared-reading.html",
+      "category": "research",
+      "categoryLabel": "最新研究・発達",
+      "tags": ["最新研究", "言葉の発達", "絵本・読み聞かせ", "ガイドライン"],
+      "date": "2026-12-11",
+      "readMinutes": 4,
+      "sourceBadge": "AAP 2024指針・メタ分析",
+      "featured": true,
+      "image": "assets/eyecatch-shared-reading.webp",
+      "imageAlt": "開いた絵本と会話の吹き出し・葉や星のイメージイラスト",
+      "summary": "米国小児科学会（AAP）が2024年12月に10年ぶり改訂した読み聞かせ指針と、19件のRCTを統合したメタ分析（Child Development 2020）などを整理。0歳から紙の絵本で始める意義と、語彙を伸ばす「対話型読み聞かせ（PEER/CROWD）」のコツをわかりやすくまとめます。"
+    },
+    {
       "id": "research-fluoride-2023",
       "title": "子どものフッ素歯磨きは何ppm・どのくらい？4学会合同提言（2023年改訂）をかみ砕く",
       "url": "articles/research-fluoride-2023.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-08",
       "readMinutes": 4,
       "sourceBadge": "4学会合同提言 2023",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-fluoride-2023.webp",
       "imageAlt": "子ども用歯ブラシと米粒程度の歯磨き剤のイメージイラスト",
       "summary": "2023年に日本の歯科関連4学会が合同で改訂したフッ化物配合歯磨剤の基準を整理。歯が生えてから2歳は1000ppm・米粒程度（1〜2mm）、3〜5歳は1000ppm・グリーンピース程度（約5mm）など、濃度・量・うがいの新ルールをわかりやすくまとめます。"
