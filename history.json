@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "tracks": {
     "diapers-M": {
       "label": "おむつ Mサイズ（最安推移）",
@@ -11,7 +11,8 @@
         { "date": "12/07", "unitPrice": 15.79, "note": "Genki! 大容量 楽天（AmazonはDEAL終了前21.38）" },
         { "date": "12/08", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安（Amazonマミーポコ3,945円維持）" },
         { "date": "12/09", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,130円へ上昇）" },
-        { "date": "12/10", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ3,905円へ値下げ）" }
+        { "date": "12/10", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ3,905円へ値下げ）" },
+        { "date": "12/11", "unitPrice": 15.79, "note": "Genki! 大容量 楽天最安継続（主要EC価格変動なし）" }
       ]
     },
     "diapers-L": {
@@ -24,7 +25,8 @@
         { "date": "12/07", "unitPrice": 18.80, "note": "Genki! 大容量 最安継続" },
         { "date": "12/08", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安（Amazonマミーポコ4,990円・Genki3,717円へ微減）" },
         { "date": "12/09", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ5,190円へ上昇）" },
-        { "date": "12/10", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,859円へ値下げ）" }
+        { "date": "12/10", "unitPrice": 18.80, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,859円へ値下げ）" },
+        { "date": "12/11", "unitPrice": 18.80, "note": "Genki! 大容量 楽天は再入荷待ち（在庫あり最安はGenki!3個 楽天19.51円）" }
       ]
     },
     "diapers-BIG": {
@@ -36,7 +38,8 @@
         { "date": "12/07", "unitPrice": 21.93, "note": "Genki! 大容量 最安継続" },
         { "date": "12/08", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,990円へ値上がり）" },
         { "date": "12/09", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ5,190円へ上昇）" },
-        { "date": "12/10", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,859円へ値下げ）" }
+        { "date": "12/10", "unitPrice": 21.93, "note": "Genki! 大容量 楽天最安継続（Amazonマミーポコ4,859円へ値下げ）" },
+        { "date": "12/11", "unitPrice": 21.93, "note": "Genki! 大容量 楽天は再入荷待ち（在庫あり最安はGenki!3個 楽天22.76円）" }
       ]
     },
     "wipes": {
@@ -48,7 +51,8 @@
         { "date": "12/04", "unitPrice": 1.36, "note": "水99.9 楽天（最安はYahoo!継続）" },
         { "date": "12/08", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込（過去最安／Amazon2,980円へ上昇）" },
         { "date": "12/09", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込最安継続（楽天公式30%還元も有）" },
-        { "date": "12/10", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込最安継続（楽天公式30%還元も有）" }
+        { "date": "12/10", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込最安継続（楽天公式30%還元も有）" },
+        { "date": "12/11", "unitPrice": 0.956, "note": "あんしんGenki! Yahoo!4%還元込最安継続（楽天レック水99.9売り切れ）" }
       ]
     },
     "tissues": {
@@ -59,7 +63,8 @@
         { "date": "12/07", "unitPrice": 0.158, "note": "スマートエール90個 最安継続" },
         { "date": "12/08", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（Amazonハロー100個5,440円へ上昇）" },
         { "date": "12/09", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（主要EC価格変動なし）" },
-        { "date": "12/10", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（主要EC価格変動なし）" }
+        { "date": "12/10", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（主要EC価格変動なし）" },
+        { "date": "12/11", "unitPrice": 0.158, "note": "スマートエール90個 楽天最安継続（Amazonハロー100個カート5,700円へ上昇）" }
       ]
     },
     "daily": {
@@ -71,7 +76,8 @@
         { "date": "12/04", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco（過去最安）" },
         { "date": "12/08", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（ボディウォッシュ楽天1,999円へ値下げ）" },
         { "date": "12/09", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（Rocco400円OFFクーポン表示有）" },
-        { "date": "12/10", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（Rocco400円OFFクーポン配布有）" }
+        { "date": "12/10", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（Rocco400円OFFクーポン配布有）" },
+        { "date": "12/11", "unitPrice": 9.01, "note": "シャンプー Yahoo!Rocco最安継続（主要EC価格変動なし）" }
       ]
     }
   }
