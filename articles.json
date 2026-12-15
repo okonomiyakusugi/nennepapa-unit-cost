@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-fever-guide",
+      "title": "子どもの発熱、いつ受診して解熱剤はいつ使う？日米英の小児ガイドラインをかみ砕く",
+      "url": "articles/research-fever-guide.html",
+      "category": "health",
+      "categoryLabel": "健康・離乳食",
+      "tags": ["最新研究", "発熱・受診目安", "解熱剤", "ガイドライン"],
+      "date": "2026-12-15",
+      "readMinutes": 5,
+      "sourceBadge": "AAP・NICE・小児科学会指針",
+      "featured": true,
+      "image": "assets/eyecatch-fever-guide.webp",
+      "imageAlt": "体温計と水入りコップ・やわらかなタオルのイメージイラスト",
+      "summary": "生後3か月未満の38℃以上は夜間でも受診が必要な理由（AAP 2021指針・日本小児科学会）、体温の数値より「様子」で重症度を見るNICE NG143の信号機システム、解熱剤は「つらさの緩和」が目的で熱性けいれん予防にならない点（AAP 2011・小児神経学会2023・Cochrane 2021）を整理します。"
+    },
+    {
       "id": "research-shared-reading",
       "title": "絵本の読み聞かせはいつから・どう読む？AAP 2024年改訂指針とメタ分析をかみ砕く",
       "url": "articles/research-shared-reading.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-11",
       "readMinutes": 4,
       "sourceBadge": "AAP 2024指針・メタ分析",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-shared-reading.webp",
       "imageAlt": "開いた絵本と会話の吹き出し・葉や星のイメージイラスト",
       "summary": "米国小児科学会（AAP）が2024年12月に10年ぶり改訂した読み聞かせ指針と、19件のRCTを統合したメタ分析（Child Development 2020）などを整理。0歳から紙の絵本で始める意義と、語彙を伸ばす「対話型読み聞かせ（PEER/CROWD）」のコツをわかりやすくまとめます。"
