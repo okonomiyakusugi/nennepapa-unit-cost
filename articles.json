@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-picky-eating",
+      "title": "子どもの偏食・食べムラは「完食の声かけ」が逆効果？反復提示のメタ分析とWHO・厚労省指針をかみ砕く",
+      "url": "articles/research-picky-eating.html",
+      "category": "health",
+      "categoryLabel": "健康・離乳食",
+      "tags": ["最新研究", "偏食・食育", "離乳食", "ガイドライン"],
+      "date": "2026-12-22",
+      "readMinutes": 5,
+      "sourceBadge": "野菜摂取メタ分析・WHO指針",
+      "featured": true,
+      "image": "assets/eyecatch-picky-eating.webp",
+      "imageAlt": "仕切りプレートの上のブロッコリーと野菜、湯気の立つ白いスープボウル、ベビー用スプーンと若葉のイメージイラスト",
+      "summary": "2〜6歳に目立つ食物ネオフォビア（Doveyら 2008）と「全部食べて」の声かけが否定発言を157回（圧力なしは30回）に増やす実験（Gallowayら 2006）を整理。30研究4,017人のメタ分析（Nekitsingら 2018）と14日間RCT（Wardleら 2003）が示す8〜10回以上の反復提示、WHO 2023年の応答的な食事、厚労省ガイドの成長曲線チェックと受診目安をかみ砕きます。"
+    },
+    {
       "id": "research-tantrums-prefrontal",
       "title": "イヤイヤ期とかんしゃくは「脳の未熟さ」が原因？前頭前野・実行機能の研究とAAP指針をかみ砕く",
       "url": "articles/research-tantrums-prefrontal.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-18",
       "readMinutes": 5,
       "sourceBadge": "実行機能研究・AAP指針",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-tantrums-prefrontal.webp",
       "imageAlt": "少し傾いた積み木と小さな雨雲・若葉・リングおもちゃのイメージイラスト",
       "summary": "1〜3歳のイヤイヤは反抗ではなく前頭前野・実行機能の未熟さ（Diamond 2013）によるもの。335人のかんしゃく記録で75%が5分以内・怒りの後に悲しみが残る構造（Potegalら 2003／Greenら 2011）、42研究メタ分析が示す共同調整の効果（Valcanら 2018）、体罰・怒鳴りを避けるAAP指針（2018）と改正児童福祉法を整理します。"
