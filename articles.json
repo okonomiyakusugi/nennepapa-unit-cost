@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-25",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-outdoor-play",
+      "title": "子どもの外遊びはなぜ大事？WHOの1日180分指針・近視予防の臨床試験・文科省ガイドをかみ砕く",
+      "url": "articles/research-outdoor-play.html",
+      "category": "research",
+      "categoryLabel": "最新研究・発達",
+      "tags": ["最新研究", "外遊び・運動", "近視予防", "ガイドライン"],
+      "date": "2026-12-25",
+      "readMinutes": 5,
+      "sourceBadge": "WHO指針・近視予防RCT",
+      "featured": true,
+      "image": "assets/eyecatch-outdoor-play.webp",
+      "imageAlt": "子ども用の外遊びスニーカーと太陽の下の若葉の木、はずむボールのイメージイラスト",
+      "summary": "WHOの5歳未満ガイドライン（2019年）が示す「1〜4歳は1日180分以上（3〜4歳はうち60分以上が中高強度）」の根拠となった96研究・71,291人のレビュー（Carsonら 2017）、文部科学省「幼児期運動指針」の毎日60分・多様な動き、AAPの遊び指針（Yogmanら 2018）、さらに1日40分の屋外活動追加で3年後の近視発症率が39.5%→30.4%に下がった臨床試験（Heら 2015）と木陰でも有効な1,000ルクス以上の照度研究（Wuら 2018）をかみ砕きます。"
+    },
+    {
       "id": "research-picky-eating",
       "title": "子どもの偏食・食べムラは「完食の声かけ」が逆効果？反復提示のメタ分析とWHO・厚労省指針をかみ砕く",
       "url": "articles/research-picky-eating.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-22",
       "readMinutes": 5,
       "sourceBadge": "野菜摂取メタ分析・WHO指針",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-picky-eating.webp",
       "imageAlt": "仕切りプレートの上のブロッコリーと野菜、湯気の立つ白いスープボウル、ベビー用スプーンと若葉のイメージイラスト",
       "summary": "2〜6歳に目立つ食物ネオフォビア（Doveyら 2008）と「全部食べて」の声かけが否定発言を157回（圧力なしは30回）に増やす実験（Gallowayら 2006）を整理。30研究4,017人のメタ分析（Nekitsingら 2018）と14日間RCT（Wardleら 2003）が示す8〜10回以上の反復提示、WHO 2023年の応答的な食事、厚労省ガイドの成長曲線チェックと受診目安をかみ砕きます。"
