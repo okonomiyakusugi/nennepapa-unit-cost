@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-29",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-education-cost",
+      "title": "子どもの教育費は結局いくらかかる？文科省の学習費調査・大学費用・児童手当と無償化制度をかみ砕く",
+      "url": "articles/research-education-cost.html",
+      "category": "cost",
+      "categoryLabel": "家計・消耗品",
+      "tags": ["最新研究", "家計・教育費", "家計管理", "ガイドライン"],
+      "date": "2026-12-29",
+      "readMinutes": 5,
+      "sourceBadge": "文科省統計・公的支援指針",
+      "featured": true,
+      "image": "assets/eyecatch-education-cost.webp",
+      "imageAlt": "貯金箱とコイン、積み上げた本と卒業帽、若葉が伸びる小さな植木鉢のイメージイラスト",
+      "summary": "文部科学省「令和5年度子供の学習費調査」（令和8年1月訂正版）が示す15年総額約614万〜1,969万円と公立小中で約65〜70%を占める学校外活動費、国立標準額・私立初年度納付金と一人暮らしの追加約422万円（日本政策金融公庫）、さらに2024〜2026年拡充の児童手当（第1・2子で約234万〜245万円）・高校就学支援金・多子世帯大学減免、NISAの出口戦略を含む3層設計をかみ砕きます。"
+    },
+    {
       "id": "research-outdoor-play",
       "title": "子どもの外遊びはなぜ大事？WHOの1日180分指針・近視予防の臨床試験・文科省ガイドをかみ砕く",
       "url": "articles/research-outdoor-play.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-25",
       "readMinutes": 5,
       "sourceBadge": "WHO指針・近視予防RCT",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-outdoor-play.webp",
       "imageAlt": "子ども用の外遊びスニーカーと太陽の下の若葉の木、はずむボールのイメージイラスト",
       "summary": "WHOの5歳未満ガイドライン（2019年）が示す「1〜4歳は1日180分以上（3〜4歳はうち60分以上が中高強度）」の根拠となった96研究・71,291人のレビュー（Carsonら 2017）、文部科学省「幼児期運動指針」の毎日60分・多様な動き、AAPの遊び指針（Yogmanら 2018）、さらに1日40分の屋外活動追加で3年後の近視発症率が39.5%→30.4%に下がった臨床試験（Heら 2015）と木陰でも有効な1,000ルクス以上の照度研究（Wuら 2018）をかみ砕きます。"
