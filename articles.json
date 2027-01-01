@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2027-01-01",
   "categories": [
     { "id": "all", "label": "すべて" },
     { "id": "research", "label": "最新研究・発達" },
@@ -10,6 +10,21 @@
   ],
   "articles": [
     {
+      "id": "research-nap-transition",
+      "title": "子どものお昼寝はいつまで必要？記憶定着の実験・2歳以降の夜更かし研究・厚労省「睡眠ガイド2023」をかみ砕く",
+      "url": "articles/research-nap-transition.html",
+      "category": "sleep",
+      "categoryLabel": "睡眠・生活リズム",
+      "tags": ["最新研究", "睡眠・ねんね", "お昼寝", "ガイドライン"],
+      "date": "2027-01-01",
+      "readMinutes": 5,
+      "sourceBadge": "厚労省2023指針・PNAS研究",
+      "featured": true,
+      "image": "assets/eyecatch-nap-transition.webp",
+      "imageAlt": "折りたたんだ幼児用のお昼寝ブランケットと枕、やわらかく光るナイトライト、雲クッションと積み木のイメージイラスト",
+      "summary": "AASM国際指針（2016年・864論文評価）と厚労省「健康づくりのための睡眠ガイド2023」が示す年齢別24時間睡眠目安（1〜2歳11〜14時間・3〜5歳10〜13時間・小学生9〜12時間）を整理。午後の昼寝で記憶正答率約75%を維持した実験（Kurdzielら 2013）と海馬成熟仮説（Spencer & Riggins 2022）、5歳で約94%が卒業するメタ分析（Statonら 2020）、2歳以降の夜更かし関連レビュー（Thorpeら 2015）をかみ砕きます。"
+    },
+    {
       "id": "research-education-cost",
       "title": "子どもの教育費は結局いくらかかる？文科省の学習費調査・大学費用・児童手当と無償化制度をかみ砕く",
       "url": "articles/research-education-cost.html",
@@ -19,7 +34,7 @@
       "date": "2026-12-29",
       "readMinutes": 5,
       "sourceBadge": "文科省統計・公的支援指針",
-      "featured": true,
+      "featured": false,
       "image": "assets/eyecatch-education-cost.webp",
       "imageAlt": "貯金箱とコイン、積み上げた本と卒業帽、若葉が伸びる小さな植木鉢のイメージイラスト",
       "summary": "文部科学省「令和5年度子供の学習費調査」（令和8年1月訂正版）が示す15年総額約614万〜1,969万円と公立小中で約65〜70%を占める学校外活動費、国立標準額・私立初年度納付金と一人暮らしの追加約422万円（日本政策金融公庫）、さらに2024〜2026年拡充の児童手当（第1・2子で約234万〜245万円）・高校就学支援金・多子世帯大学減免、NISAの出口戦略を含む3層設計をかみ砕きます。"
